@@ -72,8 +72,11 @@ fidelity:
   divergences: >-
     No known change to the four mathematical claims. The formal identities
     express equality of power series by eventual equality of every coefficient
-    of the cutoffs. The Lean proof follows the manuscript's second proof,
-    interpolating a finite column identity before taking the formal limit.
+    of the cutoffs. Lean uses the finite one-column interpolation from the
+    manuscript's second proof. For the formal limit it proves the bounded
+    identity with a uniform right boundary directly and cancels a common
+    denominator. For the analytic identities it uses the shuffle form of
+    the forward remainder formula to identify the limit at regular points.
     In the bounded formulas a signature is encoded by its multiplicities,
     including the multiplicity of zero.
 
