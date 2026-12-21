@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+module
+
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+
+@[expose] public section
 open Filter Metric Topology
 
 namespace LW
@@ -77,7 +81,7 @@ theorem holomorphic_limit [FiniteDimensional ℂ E] (hU : IsOpen U) {f : ℕ →
     (hf : ∀ n, DifferentiableOn ℂ (f n) U) (h : TendstoLocallyUniformlyOn f g atTop U) :
     DifferentiableOn ℂ g U := by
   intro x hx
-  letI : ProperSpace E := FiniteDimensional.proper ℂ E
+  let : ProperSpace E := FiniteDimensional.proper ℂ E
   obtain ⟨r,hr,hs⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds hx)
   have ht := (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact
     (isCompact_closedBall x r)).mp (h.mono hs)

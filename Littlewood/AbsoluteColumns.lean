@@ -1,5 +1,8 @@
-import Littlewood.AbsoluteBound
+module
 
+public import Littlewood.AbsoluteBound
+
+@[expose] public section
 namespace LW
 open Littlewood (prod sumOver)
 variable {F : Type} [NormedField F]
@@ -45,7 +48,7 @@ theorem factors (u : F) (hfit : ∀ c, T c → 1 - c*u ≠ 0)
       rw [mul_sub, mul_one, ← mul_assoc, mul_comm u c, mul_assoc, ← pow_two, e, mul_one]
     have lt := hphi c hc
     rw [eq] at lt
-    have bad := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg u) lt lt.le
+    have bad := (mul_le_of_le_one_right (norm_nonneg u) lt.le).trans_lt lt
     rw [← norm_mul, ← pow_two, e, norm_one] at bad
     exact lt_irrefl _ bad
   constructor
@@ -54,14 +57,14 @@ theorem factors (u : F) (hfit : ∀ c, T c → 1 - c*u ≠ 0)
     have a := hu c hc
     have b := hfit c hc
     unfold phi
-    field_simp
+    field_simp [a, b]
     ring
   · apply (((const u).sub ph).mul (const (1-u^2)⁻¹)).changeFn
     intro c hc
     have a := hu c hc
     have b := hfit c hc
     unfold phi
-    field_simp
+    field_simp [a, b]
     ring
 
 end UB
@@ -76,7 +79,7 @@ theorem normalized (q z : F) (T : F → Prop) (xs : List F)
     this _ xs (.refl _) rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ys sub hs
     match ys with
     | [] => simpa [prod] using (UB.const (T := T) (1:F))

@@ -1,5 +1,8 @@
-import Littlewood.FreeCoordinates
+module
 
+public import Littlewood.FreeCoordinates
+
+@[expose] public section
 /-! Clearing the first column before taking limits. The boundary spins and
 weights may themselves be series, including the shifted values at a node. -/
 namespace LW
@@ -28,7 +31,7 @@ theorem clearedCut_eq (q z c δ ε : F) (cs xs : List F)
   let T := paths q (cs.map (uniformCol q z))
   have he : twist (fun u => (1-c*u)⁻¹) (twist (fun u => u-c) T) = twist (phi c) T := by
     funext ys
-    simp only [twist, prod_eq, ← mul_assoc, ← List.prod_map_mul, phi, div_eq_mul_inv]
+    simp only [twist, prod_eq, ← mul_assoc, ← List.prod_map_mul]
     simp only [mul_comm _ (_ - _), show phi c = (fun i => (i - c) * (1 - c * i)⁻¹) by funext i; rw [phi, div_eq_mul_inv]]
   rw [clearedCut, spin_paths _ _ _ hp hd, (paths_boundary q z c δ ε _ xs hp).atList,
     ← he, D, ← Littlewood.twist_sh, twist, ← mul_assoc, cancel_row c xs hc, one_mul,
@@ -51,7 +54,7 @@ variable {σ k : Type} [Field k] [Algebra (MvPowerSeries σ k) F]
 local notation "PS" => MvPowerSeries σ k
 local notation "ι" => algebraMap (MvPowerSeries σ k) F
 local notation "e" => scalarHom (σ := σ) (k := k) (F := F)
-local notation "cc" => constantCoeff σ k
+local notation "cc" => constantCoeff (σ := σ) (R := k)
 
 private theorem inverse_series (a : PS) (ha : cc a ≠ 0) :
     ι a ≠ 0 ∧ ι a⁻¹ = (ι a)⁻¹ := by
@@ -91,7 +94,7 @@ private theorem clearedCut_mem (q z s : k) (c δ ε : PS) (cs : List k) (idx : L
     intro b hb
     rcases List.mem_cons.mp hb with rfl | hb
     · refine ⟨⟨c,rfl,hc⟩, fun m => ?_⟩
-      refine ⟨d (C σ k q) (C σ k z) c δ ε m * C σ k (poch q q m)⁻¹, ?_⟩
+      refine ⟨d (C (σ := σ) (R := k) q) (C (σ := σ) (R := k) z) c δ ε m * C (σ := σ) (R := k) (poch q q m)⁻¹, ?_⟩
       rw [map_mul, map_d]
       change _ * e ((poch q q m)⁻¹) = d _ _ _ _ _ _ / poch _ _ _
       rw [map_inv₀, map_poch, div_eq_mul_inv]
@@ -103,10 +106,10 @@ private theorem clearedCut_mem (q z s : k) (c δ ε : PS) (cs : List k) (idx : L
         exact ⟨t,rfl,fit t ht⟩
       · exact ⟨s,(List.mem_replicate.mp hu).2.symm,by simpa [sq] using hs2⟩
     obtain ⟨t,rfl,ht⟩ := h
-    exact ⟨⟨C σ k t,rfl,by simpa using ht⟩,
-      fun m => ⟨C σ k (H q z t m),map_H e _ _ _ _⟩⟩
+    exact ⟨⟨C (σ := σ) (R := k) t,rfl,by simpa using ht⟩,
+      fun m => ⟨C (σ := σ) (R := k) (H q z t m),map_H e _ _ _ _⟩⟩
   refine (ι).range.mul_mem (norm_mem s idx c) (spinSum_mem (A := (ι).range)
-    (q := e q) ⟨C σ k q,rfl⟩ (hd.map (coord_inj s hs2)) ?_ _ ?_ ?_ ?_ (fun b hb => (col b hb).2))
+    (q := e q) ⟨C (σ := σ) (R := k) q,rfl⟩ (hd.map (coord_inj s hs2)) ?_ _ ?_ ?_ ?_ (fun b hb => (col b hb).2))
   · intro u hu
     obtain ⟨i,_,rfl⟩ := List.mem_map.mp hu
     exact coord_mem s i
@@ -143,7 +146,7 @@ theorem infinite_cleared (q z s : k) (c δ ε : PS) (cs : List k) (idx : List σ
   refine seriesLimit_of_cleared _ _ (clearedCut_mem q z s c δ ε cs idx hd hs2 hc fit)
     ⟨D,hD,fun n => ?_⟩
   obtain ⟨t,ht,ho⟩ := h n
-  refine ⟨a*t, ?_, by rw [order_mul]; exact ho.trans (le_add_of_nonneg_left (zero_le _))⟩
+  refine ⟨a*t, ?_, by rw [order_mul]; exact ho.trans (le_add_of_nonneg_left zero_le)⟩
   rw [map_mul, ha, ht, mul_left_comm, mul_sub, L, twist, ← mul_assoc (normalizer _ _) _ (Lhat _ _ _ _ _ _),
     cancel_row _ _ hfit, one_mul]
   rfl
@@ -165,8 +168,8 @@ theorem infinite_reduction (q z s : k) (δ ε : PS) (cs : List k) (i : σ) (idx 
       Lhat (e q) (e z) x (ι δ) (ι ε) (x::xs) = b*r := by
   dsimp only
   let x := coordSeries s i
-  let b := 1-C σ k z*x+δ
-  let t := (ε+(C σ k q*x-C σ k z)*δ)*b⁻¹
+  let b := 1-C (σ := σ) (R := k) z*x+δ
+  let t := (ε+(C (σ := σ) (R := k) q*x-C (σ := σ) (R := k) z)*δ)*b⁻¹
   have hb := inverse_series (F := F) b (by simpa [b,x] using hn)
   have hb' : ι b = 1-e z*coord s i+ι δ := by
     simp only [b, x, map_add, map_sub, map_one, map_mul, coord_eq]; rfl
@@ -180,9 +183,9 @@ theorem infinite_reduction (q z s : k) (δ ε : PS) (cs : List k) (i : σ) (idx 
   rw [List.map_cons] at good
   have eq := Lhat_node (e q) (e z) _ _ (ι ε) _ good.toRegular hb.1
   have h₀ : 1-cc x*s ≠ 0 := by simpa [x,sq] using hs2
-  have h₁ : 1-cc (C σ k q*x)*s ≠ 0 := by simpa [x,sq,mul_assoc] using hq
+  have h₁ : 1-cc (C (σ := σ) (R := k) q*x)*s ≠ 0 := by simpa [x,sq,mul_assoc] using hq
   have hx : ι x = coord s i := coord_eq s i
-  have hq' : ι (C σ k q*x) = e q*coord s i := by rw [map_mul,hx]; rfl
+  have hq' : ι (C (σ := σ) (R := k) q*x) = e q*coord s i := by rw [map_mul,hx]; rfl
   have fit₀ := (fits_series (F := F) s (i::idx) x h₀).1
   have fit₁ := (fits_series (F := F) s idx _ h₁).1
   rw [hx, List.map_cons] at fit₀
@@ -191,7 +194,7 @@ theorem infinite_reduction (q z s : k) (δ ε : PS) (cs : List k) (i : σ) (idx 
     rw [List.length_cons, List.length_map, ← map_poch]
     exact (map_ne_zero_iff e (e).injective).mpr hp
   refine ⟨fun _ => clearedCut_node _ _ _ _ _ _ _ hp' good.nodup fit₀ fit₁ hb.1, ?_, ?_, eq⟩
-  · have h := infinite_cleared (F := F) q z s _ t (C σ k q*ε) cs idx hd.of_cons hs2
+  · have h := infinite_cleared (F := F) q z s _ t (C (σ := σ) (R := k) q*ε) cs idx hd.of_cons hs2
       (poch_ne_of_le _ _ hp (by simp)) h₁ fit
     rw [hq', ht, map_mul] at h
     exact h

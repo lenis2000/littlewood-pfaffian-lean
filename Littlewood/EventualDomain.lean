@@ -1,9 +1,12 @@
-import Littlewood.AnalyticBound
-import Mathlib.Analysis.NormedSpace.Connected
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Complex.FiniteDimensional
-import Mathlib.Algebra.Polynomial.Roots
+module
 
+public import Littlewood.AnalyticBound
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Algebra.Polynomial.Roots
+
+@[expose] public section
 namespace LW.Holo
 open Filter Topology
 
@@ -63,7 +66,7 @@ theorem eventualDomain_rate (t : D p × (Fin N → ℂ)) (ht : t ∈ eventualDom
       (g j) (h j).1)) (fun j => (h j).2)
   refine ⟨r,hr,hr',?_⟩
   filter_upwards [e,eventually_all.mpr (fun j => (g j).eventually_ne (h j).1)] with s b d i hi j
-  rw [eventualSpin, dif_neg (not_lt.mpr hi)]
+  rw [eventualSpin, dite_eq_right (not_lt.mpr hi)]
   exact ⟨b j,d j⟩
 
 theorem isOpen_eventualDomain (p N : ℕ) : IsOpen (eventualDomain p N) := by
@@ -89,7 +92,7 @@ private theorem almost_nonzero (f : ℂ → ℂ) (P : Polynomial ℂ)
     intro eq
     exact h (by rw [← e,eq,eval_zero])
   apply mem_cofinite.mpr
-  apply (finite_setOf_isRoot ne).subset
+  apply (finite_setOfPred_isRoot ne).subset
   intro z hz
   change P.eval z = 0; rw [e]
   exact not_not.mp hz
@@ -100,7 +103,7 @@ private theorem almost_poch (q : ℂ) (N : ℕ) :
   | zero => simp
   | succ n ih =>
     have e : ∀ᶠ b : ℂ in cofinite, 1-b*q*(b*q)^n ≠ 0 :=
-      almost_nonzero _ (1-X*C q*(X*C q)^n) (by intro z; simp only [eval_sub,eval_add,eval_one,eval_mul,eval_X,eval_C,eval_pow]) (by simp)
+      almost_nonzero _ (1-X*C q*(X*C q)^n) (by intro z; simp only [eval_sub,eval_one,eval_mul,eval_X,eval_C,eval_pow]) (by simp)
     filter_upwards [ih,e] with b h g
     rw [poch_succ]
     exact mul_ne_zero h g
@@ -118,8 +121,7 @@ private theorem inverse_phi (c u : ℂ) (h : 1-c*u ≠ 0) (h' : ‖phi c u‖ < 
     unfold phi; field_simp; ring
   have g : 1+c*phi c u ≠ 0 := d ▸ div_ne_zero e h
   refine ⟨g,(div_eq_iff g).mpr ?_⟩
-  unfold phi
-  field_simp
+  rw [d, phi, ← mul_div_assoc, eq_div_iff h, add_mul, div_mul_cancel₀ _ h]
   ring
 
 private theorem phi_inverse (c y : ℂ) (h : 1+c*y ≠ 0) (e : 1-c*c ≠ 0) :
@@ -128,8 +130,7 @@ private theorem phi_inverse (c y : ℂ) (h : 1+c*y ≠ 0) (e : 1-c*c ≠ 0) :
     unfold back; field_simp; ring
   have g : 1-c*back c y ≠ 0 := d ▸ div_ne_zero e h
   refine ⟨g,(div_eq_iff g).mpr ?_⟩
-  unfold back
-  field_simp
+  rw [d, back, ← mul_div_assoc, eq_div_iff h, sub_mul, div_mul_cancel₀ _ h]
   ring
 
 private noncomputable def ray (q z δ ε c : ℂ) (s : Fin p → ℂ) (y : Fin N → ℂ) (b : ℂ) :
@@ -141,12 +142,12 @@ private theorem almost_ray (q z δ ε c : ℂ) (s : Fin p → ℂ) (y : Fin N �
     ∀ᶠ b : ℂ in cofinite, ray q z δ ε c s y b ∈ eventualDomain p N ∧
       ∀ j, 1+b*c*y j ≠ 0 := by
   have d : ∀ᶠ b : ℂ in cofinite, ∀ j, 1+b*c*y j ≠ 0 :=
-    eventually_all.mpr (fun j => almost_nonzero _ (1+X*C c*C (y j)) (by intro z; simp only [eval_sub,eval_add,eval_one,eval_mul,eval_X,eval_C,eval_pow]) (by simp))
+    eventually_all.mpr (fun j => almost_nonzero _ (1+X*C c*C (y j)) (by intro z; simp only [eval_add,eval_one,eval_mul,eval_X,eval_C]) (by simp))
   have e : ∀ᶠ b : ℂ in cofinite, 1-b*c*(b*c) ≠ 0 :=
-    almost_nonzero _ (1-X*C c*(X*C c)) (by intro z; simp only [eval_sub,eval_add,eval_one,eval_mul,eval_X,eval_C,eval_pow]) (by simp)
+    almost_nonzero _ (1-X*C c*(X*C c)) (by intro z; simp only [eval_sub,eval_one,eval_mul,eval_X,eval_C]) (by simp)
   have f : ∀ᶠ b : ℂ in cofinite, ∀ j, ∀ i, 1+b*c*y j-b*s i*(y j+b*c) ≠ 0 :=
     eventually_all.mpr (fun j => eventually_all.mpr (fun i =>
-      almost_nonzero _ (1+X*C c*C (y j)-X*C (s i)*(C (y j)+X*C c)) (by intro z; simp only [eval_sub,eval_add,eval_one,eval_mul,eval_X,eval_C,eval_pow]) (by simp)))
+      almost_nonzero _ (1+X*C c*C (y j)-X*C (s i)*(C (y j)+X*C c)) (by intro z; simp only [eval_sub,eval_add,eval_one,eval_mul,eval_X,eval_C]) (by simp)))
   filter_upwards [d,e,f,almost_poch q N] with b hd he hf hp
   refine ⟨⟨hp,fun j => (mem_contract_eventual _ _).mpr ?_⟩,hd⟩
   obtain ⟨ne,inv⟩ := phi_inverse _ _ (hd j) he
@@ -155,9 +156,7 @@ private theorem almost_ray (q z δ ε c : ℂ) (s : Fin p → ℂ) (y : Fin N �
     change 1-b*s i*back (b*c) (y j) ≠ 0
     have eq : 1-b*s i*back (b*c) (y j) =
         (1+b*c*y j-b*s i*(y j+b*c))/(1+b*c*y j) := by
-      unfold back
-      have g := hd j
-      field_simp
+      rw [back, ← mul_div_assoc, eq_div_iff (hd j), sub_mul, one_mul, div_mul_cancel₀ _ (hd j)]
     rw [eq]
     exact div_ne_zero (hf j i) (hd j)
   · change ‖phi (b*c) (back (b*c) (y j))‖ < 1
@@ -210,7 +209,7 @@ private theorem connected_to_zero (t : D p × (Fin N → ℂ)) (ht : t ∈ event
     fun j => by simpa using (e j).1⟩,f₁⟩,
     Or.inr ⟨0,by simp [V,Metric.mem_closedBall],by simp [g]; rfl⟩,
     IsPreconnected.union _ left right (pre.image _ hf)
-      ((convex_closedBall (0:ℂ) 1).isPreconnected.image _ hg)⟩
+      (Metric.isPreconnected_closedBall.image _ hg)⟩
   rintro _ (⟨b,hb,rfl⟩|⟨b,hb,rfl⟩)
   · exact hb.1
   · apply zero_slice

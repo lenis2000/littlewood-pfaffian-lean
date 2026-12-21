@@ -1,5 +1,8 @@
-import Littlewood.Analytic
+module
 
+public import Littlewood.Analytic
+
+@[expose] public section
 namespace LW
 open Filter Topology
 variable {F : Type} [NormedField F]

@@ -1,7 +1,10 @@
-import Littlewood.Paper
-import Littlewood.Order
-import Mathlib.RingTheory.Localization.FractionRing
+module
 
+public import Littlewood.Paper
+public import Littlewood.Order
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 /-! A fixed common denominator for the remainder of a constant tail. -/
 namespace LW
 open Littlewood (prod sh twists unitS splits sumOver)
@@ -31,8 +34,8 @@ private theorem clear_add {f g : ℕ → F} (hf : Clears σ k f) (hg : Clears σ
     ring
   · apply le_trans _ min_order_le_add
     rw [order_mul, order_mul]
-    exact le_min (ox.trans (le_add_of_nonneg_left (zero_le _)))
-      (oy.trans (le_add_of_nonneg_left (zero_le _)))
+    exact le_min (ox.trans (le_add_of_nonneg_left zero_le))
+      (oy.trans (le_add_of_nonneg_left zero_le))
 
 theorem clear_sum_sub {I : Type} (f : ℕ → I → F) (g : I → F) (ps : List I)
     (h : ∀ p ∈ ps, Clears σ k (fun n => f n p - g p)) :
@@ -54,9 +57,9 @@ theorem clear_power (a : F) (y : MvPowerSeries σ k) (hy : 1 ≤ y.order) :
   refine ⟨d, hn, fun n => ⟨b * y^n, ?_, ?_⟩⟩
   · rw [map_mul, map_pow, ← he, ← mul_assoc, mul_div_cancel₀ _ hm]
   · rw [order_mul]
-    apply le_trans _ (le_add_of_nonneg_left (zero_le _))
+    apply le_trans _ (le_add_of_nonneg_left zero_le)
     induction n with
-    | zero => rw [Nat.cast_zero]; exact zero_le _
+    | zero => rw [Nat.cast_zero]; exact zero_le
     | succ n ih => rw [pow_succ, order_mul, Nat.cast_succ]; exact add_le_add ih hy
 
 omit [Algebra (MvPowerSeries σ k) F] [IsFractionRing (MvPowerSeries σ k) F] in
@@ -77,7 +80,7 @@ private theorem tail_power (cs : List F) (s : F) (ys : List F)
     obtain ⟨y, he, ho⟩ := hy u List.mem_cons_self
     obtain ⟨t, _, ht⟩ := ih (fun v hv => hy v (List.mem_cons_of_mem u hv))
     refine ⟨y*t, fun _ => ?_, fun n => ?_⟩
-    · rw [order_mul]; exact ho.trans (le_add_of_nonneg_right (zero_le _))
+    · rw [order_mul]; exact ho.trans (le_add_of_nonneg_right zero_le)
     · rw [prod, prod, ht, P_append, map_mul, he, mul_pow]
       ring
 

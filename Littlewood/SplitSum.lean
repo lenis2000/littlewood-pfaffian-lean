@@ -1,8 +1,11 @@
-import Littlewood.WeightDegree
-import Littlewood.Bridge
-import Littlewood.Symmetry
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
 
+public import Littlewood.WeightDegree
+public import Littlewood.Bridge
+public import Littlewood.Symmetry
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+@[expose] public section
 /-! The cleared left side of the finite column split. -/
 namespace LW
 noncomputable section
@@ -14,7 +17,7 @@ def splitSum (q z : F) (V : List F → F) (xs : List F) (δ ε c : F) : F :=
   sh (fun u v => (u-q*v)/(u-v)) (fun S => d q z c δ ε S.length)
     (twist (fun u => u-c) V) xs
 
-private def liftSum (q z : F) (V : List F → F) (xs : List F)
+def liftSum (q z : F) (V : List F → F) (xs : List F)
     (δ ε c : F[X]) : F[X] :=
   sh (fun u v => C ((u-q*v)/(u-v))) (fun S => d (C q) (C z) c δ ε S.length)
     (twist (fun u => C u-c) (fun T => C (V T))) xs

@@ -1,6 +1,9 @@
-import Littlewood.Identities
-import Mathlib.Topology.Algebra.Ring.Basic
+module
 
+public import Littlewood.Identities
+public import Mathlib.Topology.Algebra.Ring.Basic
+
+@[expose] public section
 /-! Finite remainders on a regular alphabet with vanishing column products. -/
 namespace LW
 
@@ -18,13 +21,13 @@ private theorem sh_tendsto_zero (k : F → F → F) (xs : List F)
     simpa only [sh, mul_zero] using (hf [] (.refl _)).mul (hg [] (.refl _))
   | cons x xs ih =>
     have left := ih (fun n => shift x (f n)) (fun n => twist (fun y => k y x) (g n))
-      (shift x a) (fun ys sub => hf (x :: ys) (sub.cons₂ x))
+      (shift x a) (fun ys sub => hf (x :: ys) (sub.cons_cons x))
       (fun ys sub => by
         simpa only [twist, mul_zero] using
           (hg ys (sub.cons x)).const_mul (prod (fun y => k y x) ys))
     have right := ih (fun n => twist (k x) (f n)) (fun n => shift x (g n))
       (twist (k x) a) (fun ys sub => (hf ys (sub.cons x)).const_mul (prod (k x) ys))
-      (fun ys sub => hg (x :: ys) (sub.cons₂ x))
+      (fun ys sub => hg (x :: ys) (sub.cons_cons x))
     simpa only [sh, add_zero] using left.add right
 
 /-- The second factor tends to the shuffle unit and is exactly one on
@@ -56,13 +59,13 @@ theorem sh_limit_cancel (k : F → F → F) (xs : List F)
         have small := sh_tendsto_zero k ys (fun n => twist (k x) (f n))
           (fun n => shift x (g n)) (twist (k x) a)
           (fun zs h => (tail zs (h.trans sub)).const_mul (prod (k x) zs))
-          (fun zs h => hg (x :: zs) ((h.trans sub).cons₂ x) (by simp))
+          (fun zs h => hg (x :: zs) ((h.trans sub).cons_cons x) (by simp))
         simpa only [sh, add_sub_cancel_right, sub_zero, shift] using
-          (he (x :: ys) (sub.cons₂ x)).sub small
+          (he (x :: ys) (sub.cons_cons x)).sub small
     intro ys sub
     cases sub with
     | cons _ h => exact tail _ h
-    | cons₂ _ h => exact head _ h
+    | cons_cons _ h => exact head _ h
 
 omit [TopologicalSpace F] [IsTopologicalRing F] in
 theorem twists_eval (cs : List F) (f : List F → F) (ys : List F) :

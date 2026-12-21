@@ -1,5 +1,8 @@
-import Littlewood.SeriesSpecial
+module
 
+public import Littlewood.SeriesSpecial
+
+@[expose] public section
 /-! Gavrilova's formulas with the parity restriction on the summation set.
 No cancellation by the common odd scalar is needed in this formulation. -/
 namespace LW
@@ -73,10 +76,10 @@ theorem gamma_restricted (q l γ : F) (p : ℕ) (cs xs : List F) (hp : xs.length
           rw [← hn, List.sum_cons, Nat.add_mod, gav_tail_even ms h, Nat.add_zero,
             Nat.mod_mod] at hp
           exact hp
-        rw [if_pos h, if_pos (by rw [gavAllowed, decide_eq_true_eq]; exact ⟨he,h⟩), sumOver,
+        rw [ite_eq_left h, ite_eq_left (by rw [gavAllowed, decide_eq_true_eq]; exact ⟨he,h⟩), sumOver,
           gavWeight, ih ht]
         simp only [gammaD, he]
-      · rw [if_neg h, if_neg (by rw [gavAllowed, decide_eq_true_eq]; exact fun e => h e.2),
+      · rw [ite_eq_right h, ite_eq_right (by rw [gavAllowed, decide_eq_true_eq]; exact fun e => h e.2),
           mul_zero, zero_mul, zero_add, ih ht]
 
 variable {σ k : Type} [Field k] [Algebra (MvPowerSeries σ k) F]

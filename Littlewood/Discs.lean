@@ -1,5 +1,8 @@
-import Littlewood.HoloTerms
+module
 
+public import Littlewood.HoloTerms
+
+@[expose] public section
 /-! Complex lines which separate an arbitrary alphabet, uniformly on a small circle. -/
 noncomputable section
 namespace LW.Holo

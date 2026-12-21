@@ -1,46 +1,49 @@
-import Littlewood.Formal
+module
+
+public import Littlewood.Formal
+
+@[expose] public section
 /-! Nonvanishing in the fraction field does not require a nonzero
 constant coefficient. This matters for the Robbins and zero-spin tails. -/
 namespace LW
 open MvPowerSeries
 noncomputable section
 variable {σ k F : Type} [Field k] [Field F]
-local notation "cc" => constantCoeff σ k
+local notation "cc" => constantCoeff (σ := σ) (R := k)
 
 theorem coordSeries_ne_zero (s : k) (i : σ) : coordSeries s i ≠ 0 := by
   by_cases h : s = 0
   · simp only [h, coordSeries, map_zero, zero_add, zero_mul, add_zero, inv_one, mul_one]
     intro eq
-    simpa using congrArg (coeff k (Finsupp.single i 1)) eq
+    simpa using congrArg (coeff (Finsupp.single i 1)) eq
   intro e
-  exact h (by simpa using congrArg (constantCoeff σ k) e)
+  exact h (by simpa using congrArg (constantCoeff (σ := σ) (R := k)) e)
 
 theorem coordSeries_prod_ne (s q : k) (i j : σ) (hij : i ≠ j) (h : 1-s^2 ≠ 0) :
-    coordSeries s i * coordSeries s j ≠ C σ k q := by
+    coordSeries s i * coordSeries s j ≠ C (σ := σ) (R := k) q := by
   classical
   intro eq
-  have hq : s^2 = q := by simpa [sq] using congrArg (constantCoeff σ k) eq
+  have hq : s^2 = q := by simpa [sq] using congrArg (constantCoeff (σ := σ) (R := k)) eq
   subst q
   by_cases hs : s = 0
   · exact mul_ne_zero (coordSeries_ne_zero s i) (coordSeries_ne_zero s j) (by simpa [hs] using eq)
-  let b (t : σ) := 1+C σ k s*X t
-  have hc (t : σ) : coordSeries s t * b t = C σ k s + X t := by
+  let b (t : σ) := 1+C (σ := σ) (R := k) s*X t
+  have hc (t : σ) : coordSeries s t * b t = C (σ := σ) (R := k) s + X t := by
     rw [coordSeries, mul_assoc, MvPowerSeries.inv_mul_cancel _ (by simp), mul_one]
   have cleared := congrArg (fun f => f * (b i * b j)) eq
-  dsimp only at cleared
   rw [mul_mul_mul_comm, hc, hc] at cleared
-  have hpoly : C σ k (s * (1-s^2)) * (X i + X j) +
-      C σ k (1-s^4) * (X i * X j) = 0 := by
+  have hpoly : C (σ := σ) (R := k) (s * (1-s^2)) * (X i + X j) +
+      C (σ := σ) (R := k) (1-s^4) * (X i * X j) = 0 := by
     simp only [b, map_mul, map_sub, map_pow, map_one] at cleared ⊢
     linear_combination cleared
-  have hh : coeff k (Finsupp.single i 1) ((X i : MvPowerSeries σ k) * X j) = 0 := by
+  have hh : coeff (Finsupp.single i 1) ((X i : MvPowerSeries σ k) * X j) = 0 := by
     apply coeff_of_lt_order
     rw [LW.order_mul, X, X, order_monomial_of_ne_zero one_ne_zero,
       order_monomial_of_ne_zero one_ne_zero, Finsupp.degree_single, Finsupp.degree_single]
     norm_num
-  have he := congrArg (coeff k (Finsupp.single i 1)) hpoly
-  simp only [map_add, coeff_C_mul, coeff_index_single_X, if_pos rfl, if_neg hij, hh,
-    add_zero, mul_one, mul_zero, map_zero] at he
+  have he := congrArg (coeff (Finsupp.single i 1)) hpoly
+  simp only [map_add, coeff_C_mul, coeff_index_single_X, ite_eq_right hij, hh,
+    add_zero, mul_zero, map_zero] at he
   exact mul_ne_zero hs h (by simpa using he)
 
 variable [Algebra (MvPowerSeries σ k) F] [IsFractionRing (MvPowerSeries σ k) F]

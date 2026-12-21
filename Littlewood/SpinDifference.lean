@@ -1,5 +1,8 @@
-import Littlewood.UniformBoundTail
+module
 
+public import Littlewood.UniformBoundTail
+
+@[expose] public section
 /-! A difference of cutoffs is bounded by the absolute mass of the new terms. -/
 namespace LW
 variable {F : Type} [NormedField F]

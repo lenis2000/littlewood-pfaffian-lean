@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.List.Nodup
+module
 
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.List.Nodup
+
+@[expose] public section
 /-! Interpolation of the cleared finite one-column defect. -/
 
 namespace LW
@@ -93,7 +96,7 @@ theorem finite_split_induction (q z : F) (P : List F → Prop)
     this xs.length xs rfl hx
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ys hn hy
     by_cases hempty : ys = []
     · subst ys

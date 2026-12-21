@@ -1,5 +1,8 @@
-import Littlewood.RobbinsLimit
+module
 
+public import Littlewood.RobbinsLimit
+
+@[expose] public section
 /-!
 Bounded and unbounded formulas for the increasing bottom-row permutation
 sum at independent letters and arbitrary or specialized w.

@@ -1,6 +1,9 @@
-import Littlewood.Weights
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
 
+public import Littlewood.Weights
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 /-! The finite Rogers convolution and the normalized recurrence. -/
 namespace LW
 variable {F : Type*} [Field F]
@@ -127,7 +130,7 @@ theorem H_rec (q z c : F) (n : ℕ) (h : poch q q (n+2) ≠ 0) :
 theorem Hnorm_eq_poch_mul_H (q z c : F) (m : ℕ) (h : poch q q m ≠ 0) :
     Hnorm q z c m = poch q q m * H q z c m := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     match m with
     | 0 => simp
     | 1 =>

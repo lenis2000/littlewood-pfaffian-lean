@@ -1,5 +1,8 @@
-import Littlewood.AbsoluteLimit
+module
 
+public import Littlewood.AbsoluteLimit
+
+@[expose] public section
 namespace LW
 open Littlewood (sumOver splits prod twist)
 variable {F : Type} [NormedField F]
@@ -71,7 +74,7 @@ theorem weightedMass_cons (a : ℝ) (ha : 0 ≤ a) (q : F) (c : Column F) (cs : 
       have hsz := ((mem_compositions _ _ _).mp hm).2
       have hl := (Mass.info _ _ hp).1
       have hs : ms.sum = p.2.length := by omega
-      simp only [partSize, hs, pow_add, if_true, colMass, crossMass, twist, norm_mul]
+      simp only [partSize, hs, pow_add, ite_true, colMass, crossMass, twist, norm_mul]
       unfold K phi
       exact le_of_eq (by ac_rfl)
     · simp [h]
@@ -92,6 +95,6 @@ theorem weightedMass_cons (a : ℝ) (ha : 0 ≤ a) (q : F) (c : Column F) (cs : 
       rw [show ∀ (b : Prop) [Decidable b] (l : List (List ℕ)) (f : List ℕ → ℝ),
           sumOver (fun i => if b then f i else 0) l = if b then sumOver f l else 0 by
             intro b _ l f; by_cases h : b <;> simp [h, Mass.zeros]]
-    rw [Mass.pick, if_pos (by omega), sz, Mass.scale]
+    rw [Mass.pick, ite_eq_left (by omega), sz, Mass.scale]
 
 end LW

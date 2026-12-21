@@ -1,8 +1,11 @@
-import Littlewood.ColumnSplit
-import Littlewood.Order
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.Localization.FractionRing
+module
 
+public import Littlewood.ColumnSplit
+public import Littlewood.Order
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 /-!
 The local coordinates of the formal regime. Each variable uᵢ has constant
 term s, and its image under φₛ is exactly Xᵢ. Thus the variable change is
@@ -16,9 +19,9 @@ noncomputable section
 variable {σ k F : Type} [Field k] [Field F] [Algebra (MvPowerSeries σ k) F]
 
 local notation "ι" => algebraMap (MvPowerSeries σ k) F
-local notation "cc" => constantCoeff σ k
+local notation "cc" => constantCoeff (σ := σ) (R := k)
 
-def scalarHom : k →+* F := (ι).comp (C σ k)
+def scalarHom : k →+* F := (ι).comp (C (σ := σ) (R := k))
 abbrev scalar (a : k) : F := scalarHom (σ := σ) a
 
 theorem scalar_inj : Function.Injective (scalar (σ := σ) (k := k) (F := F)) :=
@@ -28,7 +31,7 @@ def coord (s : k) (i : σ) : F :=
   (scalar (σ := σ) s + ι (X i)) / (1 + scalar (σ := σ) s * ι (X i))
 
 def coordSeries (s : k) (i : σ) : MvPowerSeries σ k :=
-  (C σ k s + X i) * (1 + C σ k s * X i)⁻¹
+  (C (σ := σ) (R := k) s + X i) * (1 + C (σ := σ) (R := k) s * X i)⁻¹
 
 @[simp] theorem coordSeries_const (s : k) (i : σ) : cc (coordSeries s i) = s := by
   simp [coordSeries, constantCoeff_inv]
@@ -50,7 +53,7 @@ theorem coord_mem (s : k) (i : σ) : ∃ a : MvPowerSeries σ k, ι a = coord s 
 
 private theorem coord_denom (c s : k) (i : σ) (h : 1-c*s ≠ 0) :
     1 - scalar (σ := σ) c * coord (F := F) s i ≠ 0 := by
-  have hn : cc (1-C σ k c * coordSeries s i) ≠ 0 := by simpa using h
+  have hn : cc (1-C (σ := σ) (R := k) c * coordSeries s i) ≠ 0 := by simpa using h
   have e := unit_ne (F := F) hn
   rw [map_sub, map_one, map_mul, coord_eq] at e
   exact e
@@ -65,7 +68,7 @@ theorem inv_coord (c s : k) (idx : List σ) (h : 1-c*s ≠ 0)
     (u : F) (hu : u ∈ idx.map (coord s)) :
     ∃ a : MvPowerSeries σ k, ι a = (1-scalar (σ := σ) c*u)⁻¹ := by
   obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
-  have hn : cc (1-C σ k c * coordSeries s i) ≠ 0 := by simpa using h
+  have hn : cc (1-C (σ := σ) (R := k) c * coordSeries s i) ≠ 0 := by simpa using h
   have e := unit_inv (F := F) hn
   rw [map_sub, map_one, map_mul, coord_eq] at e
   exact ⟨_, e⟩
@@ -74,7 +77,7 @@ theorem phi_coord (s : k) (i : σ) (hs2 : 1-s^2 ≠ 0) :
     phi (scalar (σ := σ) s) (coord (F := F) s i) = ι (X i) := by
   have hn := coord_denom (F := F) s s i (by simpa [sq] using hs2)
   have hp : 1 + scalar (σ := σ) s * ι (X i) ≠ 0 := by
-    have e := unit_ne (F := F) (a := 1+C σ k s*X i) (by simp)
+    have e := unit_ne (F := F) (a := 1+C (σ := σ) (R := k) s*X i) (by simp)
     rw [map_add, map_one, map_mul] at e
     exact e
   rw [phi, div_eq_iff hn, coord]
@@ -107,16 +110,16 @@ private theorem X_sub_order (i j : σ) (hij : i ≠ j) :
 /-- Clearing the two unit denominators leaves (1-s²)(Xᵢ-Xⱼ). -/
 theorem coord_sub_order (s : k) (i j : σ) (hs2 : 1-s^2 ≠ 0) (hij : i ≠ j) :
     (coordSeries s i - coordSeries s j).order = 1 := by
-  let b (t : σ) := 1+C σ k s*X t
-  have hc (t : σ) : coordSeries s t * b t = C σ k s + X t := by
+  let b (t : σ) := 1+C (σ := σ) (R := k) s*X t
+  have hc (t : σ) : coordSeries s t * b t = C (σ := σ) (R := k) s + X t := by
     rw [coordSeries, mul_assoc, MvPowerSeries.inv_mul_cancel _ (by simp), mul_one]
-  have h : (coordSeries s i - coordSeries s j)*(b i*b j) = C σ k (1-s^2)*(X i-X j) := by
+  have h : (coordSeries s i - coordSeries s j)*(b i*b j) = C (σ := σ) (R := k) (1-s^2)*(X i-X j) := by
     rw [sub_mul, ← mul_assoc, hc, mul_comm (b i), ← mul_assoc (coordSeries s j), hc,
         map_sub, map_one, map_pow]
     dsimp [b]
     ring
   have h₁ : cc (b i * b j) ≠ 0 := by simp [b]
-  have h₂ : cc (C σ k (1-s^2)) ≠ 0 := by simpa using hs2
+  have h₂ : cc (C (σ := σ) (R := k) (1-s^2)) ≠ 0 := by simpa using hs2
   have ho := congrArg MvPowerSeries.order h
   rw [LW.order_mul, const_order h₁, LW.order_mul, const_order h₂, add_zero, zero_add,
       X_sub_order i j hij] at ho
@@ -145,7 +148,7 @@ theorem good_coord (q s : k) (idx : List σ) (hd : idx.Nodup) (hs : s ≠ 0)
     obtain ⟨j, _, rfl⟩ := List.mem_map.mp hv
     have h := unit_ne (F := F) (a := 1-coordSeries s i*coordSeries s j)
       (by simpa [sq] using hs2)
-    have h' := unit_ne (F := F) (a := 1-C σ k q*coordSeries s i*coordSeries s j)
+    have h' := unit_ne (F := F) (a := 1-C (σ := σ) (R := k) q*coordSeries s i*coordSeries s j)
       (by simpa [sq, mul_assoc] using hq)
     rw [map_sub, map_one, map_mul, coord_eq, coord_eq] at h
     rw [map_sub, map_one, map_mul, map_mul, coord_eq, coord_eq] at h'
@@ -157,7 +160,7 @@ theorem good_coord (q s : k) (idx : List σ) (hd : idx.Nodup) (hs : s ≠ 0)
   · intro u hu v hv _
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
     obtain ⟨j, _, rfl⟩ := List.mem_map.mp hv
-    have h := unit_ne (F := F) (a := coordSeries s i*coordSeries s j-C σ k q)
+    have h := unit_ne (F := F) (a := coordSeries s i*coordSeries s j-C (σ := σ) (R := k) q)
       (by simpa [sq, sub_ne_zero] using hdq)
     rw [map_sub, map_mul, coord_eq, coord_eq] at h
     exact sub_ne_zero.mp h

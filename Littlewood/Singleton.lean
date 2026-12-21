@@ -1,6 +1,9 @@
-import Littlewood.QSym
-import Littlewood.Symmetry
+module
 
+public import Littlewood.QSym
+public import Littlewood.Symmetry
+
+@[expose] public section
 /-! Permutation sums as ordered shuffles of singleton weights. -/
 namespace LW
 open Littlewood (sh twist unitS shift)
@@ -106,19 +109,19 @@ theorem sym_replicate (q : F) (m : ℕ) (w : F → F) (xs : List F) (hd : xs.Nod
     rw [List.replicate_succ, sym_cons q w _ xs hd]
     by_cases he : xs.length = m+1
     · have hn : xs ≠ [] := by intro h; simp [h] at he
-      rw [if_pos he, qSym_step q xs hn, Finset.sum_mul]
+      rw [ite_eq_left he, qSym_step q xs hn, Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro x hx
       have hm := List.mem_toFinset.mp hx
       have hl : (xs.erase x).length = m := Nat.succ.inj ((List.length_erase_add_one hm).trans he)
-      rw [ih _ (hd.erase x), if_pos hl, ((List.perm_cons_erase hm).map w).prod_eq,
+      rw [ih _ (hd.erase x), ite_eq_left hl, ((List.perm_cons_erase hm).map w).prod_eq,
         List.map_cons, List.prod_cons]
       ring
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       apply Finset.sum_eq_zero
       intro x hx
       have hl : (xs.erase x).length ≠ m := fun e =>
         he ((List.length_erase_add_one (List.mem_toFinset.mp hx)).symm.trans (congrArg Nat.succ e))
-      rw [ih _ (hd.erase x), if_neg hl, mul_zero]
+      rw [ih _ (hd.erase x), ite_eq_right hl, mul_zero]
 
 end LW

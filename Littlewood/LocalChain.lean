@@ -1,5 +1,8 @@
-import Littlewood.LocalShuffle
+module
 
+public import Littlewood.LocalShuffle
+
+@[expose] public section
 /-! Column identities restricted to a fixed alphabet and all its sublists. -/
 
 namespace Littlewood

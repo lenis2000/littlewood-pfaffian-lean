@@ -1,6 +1,9 @@
-import Littlewood.Spin
-import Mathlib.Tactic.LinearCombination
+module
 
+public import Littlewood.Spin
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 /-! Removing the apparent poles of a spin symmetrization. The moments of the
 first-variable kernel satisfy a recurrence with no variable denominators.
 They generate a ring stable under removal of a marked letter, with polynomial

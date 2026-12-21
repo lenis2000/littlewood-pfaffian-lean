@@ -1,7 +1,10 @@
-import Littlewood.SpecialKernel
-import Littlewood.ColumnSplit
-import Littlewood.PfParity
+module
 
+public import Littlewood.SpecialKernel
+public import Littlewood.ColumnSplit
+public import Littlewood.PfParity
+
+@[expose] public section
 /-!
 Specializations of the full Pfaffian expressions. The odd Gavrilova formula
 retains the common scalar so the equality holds when that scalar vanishes.
@@ -119,6 +122,8 @@ private theorem schur_update (x u v : F) (hu : 1-x*u ≠ 0) (hv : 1-x*v ≠ 0)
   · subst v
     simp
   have hp := h e
+  rw [mul_comm x u] at hu
+  rw [mul_comm x v] at hv
   field_simp
   ring
 

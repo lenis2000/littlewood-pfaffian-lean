@@ -1,6 +1,9 @@
-import Littlewood.Pfaffian
-import Mathlib.Algebra.Field.Basic
+module
 
+public import Littlewood.Pfaffian
+public import Mathlib.Algebra.Field.Basic
+
+@[expose] public section
 namespace LW
 
 variable {F : Type} [Field F]
@@ -45,7 +48,7 @@ theorem pf_swap (A : I → I → R) (h : ∀ u v, A v u = -A u v)
     this _ p le_rfl s
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro r hr t
     cases r with
     | nil =>

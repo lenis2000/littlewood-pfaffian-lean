@@ -1,6 +1,9 @@
-import Littlewood.Bounded
-import Littlewood.ColumnPaths
+module
 
+public import Littlewood.Bounded
+public import Littlewood.ColumnPaths
+
+@[expose] public section
 /-! The bounded identities as equalities between explicit finite sums.
 The composition vector is (m₀,…,mₖ), so the bound is on part size. -/
 namespace LW

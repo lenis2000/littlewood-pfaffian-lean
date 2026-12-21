@@ -1,6 +1,9 @@
-import Littlewood.Kernels
-import Littlewood.Special
+module
 
+public import Littlewood.Kernels
+public import Littlewood.Special
+
+@[expose] public section
 /-!
 The boundary curve and the entrywise comparisons in the specializations.
 The Fischer–Gangl calculation expands around the uniform curve point θ = 1.
@@ -198,8 +201,7 @@ private theorem num_fg_add (a c θ u v : F) (hθ : θ ≠ 0) :
         num q z c d₀ e₀ u v +
         (d₁*((1-c)*(1-z))*((1-u*v)*(1-q*u*v)) + e₁*((1-u)*(1-v))*(1-u*v)) := by
     unfold num
-    rw [add_mul d₀, add_mul e₀, add_mul, add_mul]
-    ac_rfl
+    ring
   rw [delta_fg a c θ hθ, eps_fg a c θ hθ, diff, num_uniform, Q_neg,
       fgAux_factored a c θ u v hθ]
   ring

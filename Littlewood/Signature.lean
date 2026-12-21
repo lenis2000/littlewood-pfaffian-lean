@@ -1,5 +1,8 @@
-import Littlewood.FormalOrder
+module
 
+public import Littlewood.FormalOrder
+
+@[expose] public section
 /-! Multiplicities, decreasing words and compatibility of the cutoff maps. -/
 namespace LW
 
@@ -34,8 +37,7 @@ theorem count_parts (ms : List ℕ) (j : ℕ) :
   | nil => simp [parts]
   | cons m ms ih =>
     cases j with
-    | zero => simp [parts, List.count_eq_zero_of_not_mem (show 0 ∉ (parts ms).map Nat.succ by simp),
-                    List.count_replicate]
+    | zero => simp [parts, List.count_eq_zero_of_not_mem (show 0 ∉ (parts ms).map Nat.succ by simp)]
     | succ j =>
       rw [parts, List.count_append, List.count_replicate, List.getElem?_cons_succ, ← ih j]
       simp [List.count_map_of_injective _ _ Nat.succ_injective]

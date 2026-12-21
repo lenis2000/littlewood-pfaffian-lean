@@ -1,5 +1,8 @@
-import Littlewood.UniformTail
+module
 
+public import Littlewood.UniformTail
+
+@[expose] public section
 /-! The one-variable counterexample to convergence alone. -/
 namespace LW
 variable {F : Type} [Field F]

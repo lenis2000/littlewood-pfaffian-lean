@@ -1,5 +1,8 @@
-import Littlewood.UniformBound
+module
 
+public import Littlewood.UniformBound
+
+@[expose] public section
 namespace LW
 variable {F : Type} [NormedField F]
 

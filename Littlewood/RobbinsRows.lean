@@ -1,5 +1,8 @@
-import Littlewood.RobbinsGeneric
+module
 
+public import Littlewood.RobbinsGeneric
+
+@[expose] public section
 /-!
 Increasing bottom rows and the permutation sum in increasing row order.
 -/
@@ -188,9 +191,9 @@ theorem rows_ordered (v : F) (k : ℕ) (ys : List F) (hd : ys.Nodup) :
     | nil => rfl
     | cons m ms ih =>
       by_cases h : ∀ j ∈ m, j ≤ 1
-      · simp only [Littlewood.sumOver, rowTerm, List.filter_cons, decide_eq_true_eq, if_pos h,
+      · simp only [Littlewood.sumOver, rowTerm, List.filter_cons, decide_eq_true_eq, ite_eq_left h,
           ih, List.map_cons, List.sum_cons, Function.comp_apply, bottom]
-      · simp [Littlewood.sumOver, rowTerm, List.filter_cons, h, ih]
+      · simp [Littlewood.sumOver, rowTerm, h, ih]
   rw [h₁]
   apply congrArg List.sum
   apply List.map_congr_left

@@ -1,5 +1,8 @@
-import Littlewood.Spin
+module
 
+public import Littlewood.Spin
+
+@[expose] public section
 /-! The two single-signature evaluations in lem:zeropart. -/
 namespace LW
 open Littlewood (Agree twist scale prod sh shift unitS)
@@ -39,7 +42,7 @@ private theorem remove_block (q c : F) (xs : List F) (m : ℕ) (hfit : Fits (q*c
     rw [ratio, div_eq_mul_inv, mul_right_comm, mul_inv_cancel₀ (hfit u (sub.subset hu)), one_mul]
   simp only [shift, block, List.length_cons, Nat.succ.injEq, prod, scale, twist]
   by_cases h : ys.length = m
-  · rw [if_pos h, if_pos h, poch_succ, ← pow_succ', ← hp, sq, div_eq_mul_inv]
+  · rw [ite_eq_left h, ite_eq_left h, poch_succ, ← pow_succ', ← hp, sq, div_eq_mul_inv]
     ring
   · simp [h]
 

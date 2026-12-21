@@ -1,5 +1,8 @@
-import Littlewood.Regularity
+module
 
+public import Littlewood.Regularity
+
+@[expose] public section
 /-! The moment reduction for a family of alphabets. A is any ring of
 scalar functions on the parameter space, such as the holomorphic functions. -/
 namespace LW.Family

@@ -1,6 +1,9 @@
-import Littlewood.Geometric
-import Littlewood.Spin
+module
 
+public import Littlewood.Geometric
+public import Littlewood.Spin
+
+@[expose] public section
 /-! Absolute mass of weighted spin functions on finite alphabets. -/
 namespace LW
 open Littlewood (sumOver splits prod twist)
@@ -88,9 +91,9 @@ theorem info (xs : List I) (p : List I × List I) (hp : p ∈ splits xs) :
     simp only [splits, List.mem_append, List.mem_map] at hp
     rcases hp with ⟨p,hp,rfl⟩ | ⟨p,hp,rfl⟩
     · obtain ⟨e,a,b⟩ := ih p hp
-      exact ⟨by simp; omega, a.cons₂ x, b.cons x⟩
+      exact ⟨by simp; omega, a.cons_cons x, b.cons x⟩
     · obtain ⟨e,a,b⟩ := ih p hp
-      exact ⟨by simp; omega, a.cons x, b.cons₂ x⟩
+      exact ⟨by simp; omega, a.cons x, b.cons_cons x⟩
 
 theorem emptyBlock (xs : List I) (f : List I → ℝ) :
     sumOver (fun p : List I × List I => if p.1.length = 0 then f p.2 else 0)
@@ -99,7 +102,7 @@ theorem emptyBlock (xs : List I) (f : List I → ℝ) :
   | nil => simp [splits, sumOver]
   | cons x xs ih =>
     rw [splits, append, smap, smap]
-    simp only [List.length_cons, Nat.succ_ne_zero, if_false, zeros, zero_add]
+    simp only [List.length_cons, Nat.succ_ne_zero, ite_false, zeros, zero_add]
     exact ih (fun ys => f (x :: ys))
 
 end Mass
@@ -135,7 +138,7 @@ theorem absMass_cons (q : F) (c : Column F) (cs : List (Column F)) (xs : List F)
     intro p _
     by_cases h : p.1.length = m
     · subst m
-      simp only [if_true, colMass, crossMass, twist, norm_mul]
+      simp only [ite_true, colMass, crossMass, twist, norm_mul]
       unfold K phi
       exact le_of_eq (by ac_rfl)
     · simp [h]
@@ -156,6 +159,6 @@ theorem absMass_cons (q : F) (c : Column F) (cs : List (Column F)) (xs : List F)
       rw [show ∀ (b : Prop) [Decidable b] (l : List (List ℕ)) (f : List ℕ → ℝ),
           sumOver (fun i => if b then f i else 0) l = if b then sumOver f l else 0 by
             intro b _ l f; by_cases h : b <;> simp [h, Mass.zeros]]
-    rw [Mass.pick, if_pos (by omega), sz, Mass.scale]
+    rw [Mass.pick, ite_eq_left (by omega), sz, Mass.scale]
 
 end LW

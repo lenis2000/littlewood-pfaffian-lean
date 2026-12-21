@@ -1,7 +1,10 @@
-import Littlewood.ExplicitWeights
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
 
+public import Littlewood.ExplicitWeights
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+@[expose] public section
 /-! The affine boundary coordinates and Rogers's finite Fourier convention. -/
 namespace LW
 
@@ -27,7 +30,7 @@ end Boundary
 noncomputable section
 open Complex Polynomial
 
-private def T : ℕ → Polynomial ℂ
+def T : ℕ → Polynomial ℂ
   | 0 => 1
   | 1 => X
   | n+2 => 2*X*T (n+1) - T n
@@ -45,7 +48,7 @@ private theorem T_cos (n : ℕ) (ω : ℂ) : (T n).eval (cos ω) = cos (n*ω) :=
     rw [eval_ofNat, mul_right_comm, ← h]
     ring
 
-private def coefficient (q β : ℂ) (m k : ℕ) :=
+def coefficient (q β : ℂ) (m k : ℕ) :=
   (poch β q k / poch q q k) * (poch β q (m-k) / poch q q (m-k))
 
 /-- Polynomial in x, written in the cosine basis of frequencies |m−2k|. -/
@@ -68,7 +71,7 @@ theorem rogers_fourier (q β ω : ℂ) (m : ℕ) :
     (rogers q β m).eval (cos ω) = rogersFourier q β ω m := by
   let f := fun k : ℕ => coefficient q β m k * exp ((m-2*k:ℂ)*I*ω)
   apply mul_left_cancel₀ (show (2:ℂ) ≠ 0 by norm_num)
-  rw [rogers,eval_finset_sum,Finset.mul_sum]
+  rw [rogers,eval_finsetSum,Finset.mul_sum]
   change _ = 2 * ∑ k ∈ Finset.range (m+1), f k
   rw [two_mul, ← Finset.sum_range_reflect f (m+1)]
   conv_rhs => lhs; rw [Finset.sum_range_reflect]
@@ -93,7 +96,7 @@ theorem H_ultra (q z s ω : ℂ) (m : ℕ) (hω : exp (-2*I*ω) = -z) :
   intro k hk
   have h := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
   rw [Nat.add_sub_cancel, Nat.sub_sub_self h, mul_comm (poch (-s) q (m-k)),
-    mul_comm (poch q q (m-k)), ← hω, ← Complex.exp_nat_mul, coefficient,
+    mul_comm (poch q q (m-k)), ← hω, ← Complex.exp_natCast_mul, coefficient,
     div_mul_div_comm, mul_left_comm (exp _), ← Complex.exp_add]
   congr 2
   ring

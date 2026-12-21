@@ -1,8 +1,11 @@
-import Littlewood.Singleton
-import Littlewood.ColumnPaths
-import Littlewood.LocalShuffle
-import Littlewood.ColumnSplit
+module
 
+public import Littlewood.Singleton
+public import Littlewood.ColumnPaths
+public import Littlewood.LocalShuffle
+public import Littlewood.ColumnSplit
+
+@[expose] public section
 /-! The decreasing-part symmetrization and its grouped column form. -/
 namespace LW
 open Littlewood (prod sumOver Agree)
@@ -52,10 +55,10 @@ private theorem block_agree (q c : F) (m : ℕ) (xs : List F)
   intro ys sub
   rw [sym_replicate _ _ _ _ (hd.sublist sub)]
   by_cases hm : ys.length = m
-  · simp only [if_pos hm]
+  · simp only [ite_eq_left hm]
     rw [qSym_eq q hq ys (hd.sublist sub), block_prod,
       ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero _ (sub_ne_zero.mpr hq.symm)), hm]
-  · simp only [if_neg hm]
+  · simp only [ite_eq_right hm]
 
 theorem pathF_eq_spin (q : F) (cs : List F) (ms : List ℕ) (xs : List F)
     (hq : q ≠ 1) (hd : xs.Nodup) (hl : ms.length = cs.length) :

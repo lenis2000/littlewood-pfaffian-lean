@@ -1,5 +1,8 @@
-import Littlewood.UniformBound
+module
 
+public import Littlewood.UniformBound
+
+@[expose] public section
 namespace LW.Family
 open Littlewood (prod splits sumOver)
 open Filter Topology
@@ -60,7 +63,7 @@ theorem contraction (a r : ℝ) (ha : 0 ≤ a) (hr : a*r < 1) (c : F) (xs : List
     have sub := ih (fun v hv => h v (List.mem_cons_of_mem _ hv))
     have e : a^xs.length * ‖prod (phi c) xs‖ ≤ 1 :=
       sub.trans (by split <;> first | exact le_rfl | exact hr.le)
-    rw [if_neg (by simp), List.length_cons, pow_succ', prod, norm_mul, mul_mul_mul_comm]
+    rw [ite_eq_right (by simp), List.length_cons, pow_succ', prod, norm_mul, mul_mul_mul_comm]
     exact (mul_le_of_le_one_right (mul_nonneg ha (norm_nonneg _)) e).trans
       (mul_le_mul_of_nonneg_left (h _ List.mem_cons_self) ha)
 
@@ -80,7 +83,7 @@ theorem tail (l : Filter ι) (a r : ℝ) (ha : 0 ≤ a) (hr : 0 ≤ r) (har : a*
     this _ xs (.refl _) rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ys sub hn
     by_cases ne : ys = []
     · subst ys
@@ -90,7 +93,7 @@ theorem tail (l : Filter ι) (a r : ℝ) (ha : 0 ≤ a) (hr : 0 ≤ r) (har : a*
       | nil => exact empty _ _ _
       | cons c cs ind =>
         have e := separate a ha (q t) c cs [] (h0 t c (h c List.mem_cons_self))
-        simp only [prod, norm_one, one_mul, splits, sumOver, List.length_nil, if_true,
+        simp only [prod, norm_one, one_mul, splits, sumOver, List.length_nil, ite_true,
           add_zero, pow_zero] at e
         exact e.trans (ind (fun x hx => h x (List.mem_cons_of_mem _ hx)))
     let admiss := fun t (j : Column F × List (Column F)) => C t j.1 ∧ Mass.Tail (C t) j.2
@@ -101,7 +104,7 @@ theorem tail (l : Filter ι) (a r : ℝ) (ha : 0 ≤ a) (hr : 0 ≤ r) (har : a*
       intro p hp
       obtain ⟨size, hs, ht⟩ := Mass.info _ _ hp
       by_cases e : p.1.length = 0
-      · exact ⟨0, Eventually.of_forall (by simp [rem,e])⟩
+      · exact ⟨0, Eventually.of_forall (by simp only [rem, ite_eq_left e, le_refl, implies_true])⟩
       obtain ⟨M,hM⟩ := hb _ (hs.trans sub)
       obtain ⟨D,hD⟩ := ih p.2.length (by omega) _ (ht.trans sub) rfl
       obtain ⟨E,hE⟩ := hx p
@@ -109,7 +112,7 @@ theorem tail (l : Filter ι) (a r : ℝ) (ha : 0 ≤ a) (hr : 0 ≤ r) (har : a*
       filter_upwards [hM,hD,hE] with t m d k j hj
       rcases j with ⟨c,cs⟩
       obtain ⟨h,hcs⟩ := hj
-      simp only [rem, if_neg e, term]
+      simp only [rem, ite_eq_right e, term]
       have hcol := m c h
       have hprod := contraction a r ha har c.1 (p.2.map (u t)) (by
         intro v hv
@@ -135,7 +138,7 @@ theorem tail (l : Filter ι) (a r : ℝ) (ha : 0 ≤ a) (hr : 0 ≤ r) (har : a*
         intro v hv
         obtain ⟨j,_,rfl⟩ := List.mem_map.mp hv
         exact hc t c h₁ j)
-      rw [if_neg (by simpa using ne)] at hprod
+      rw [ite_eq_right (by simpa using ne)] at hprod
       refine (separate a ha (q t) c cs _ (h0 t c h₁)).trans ?_
       rw [splits_map, Mass.smap]
       simp only [mapped, List.length_map] at hprod ⊢

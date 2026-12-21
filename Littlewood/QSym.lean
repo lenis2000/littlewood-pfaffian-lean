@@ -1,8 +1,11 @@
-import Littlewood.Reflect
-import Littlewood.ExplicitWeights
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
 
+public import Littlewood.Reflect
+public import Littlewood.ExplicitWeights
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-! The q-symmetrizer by choosing the first variable recursively. -/
 namespace LW
 variable {F : Type} [Field F] [DecidableEq F]
@@ -66,7 +69,7 @@ theorem K_row_sum (q : F) (s : Finset F) :
       unfold row
       rw [Finset.erase_insert hz]
       exact K_partial_fractions q s z hz
-    rw [Finset.sum_insert hz, rz, Finset.card_insert_of_not_mem hz,
+    rw [Finset.sum_insert hz, rz, Finset.card_insert_of_notMem hz,
       Finset.sum_range_succ' (fun i => q^i), pow_zero, add_comm _ (1 : F), add_assoc,
       ← Finset.sum_add_distrib]
     simp only [pow_succ, ← Finset.sum_mul, ← ih]
@@ -83,7 +86,7 @@ theorem K_row_sum (q : F) (s : Finset F) :
       ring
     rw [row_insert q hz hx, mul_comm (K q x z), ← mul_add, h]
 
-private def qSymAux (q : F) : ℕ → List F → F
+def qSymAux (q : F) : ℕ → List F → F
   | 0, _ => 1
   | n+1, xs => ∑ x ∈ xs.toFinset,
       ((xs.erase x).map (K q x)).prod * qSymAux q n (xs.erase x)

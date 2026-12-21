@@ -1,6 +1,9 @@
-import Littlewood.Generic
-import Littlewood.SpecialPf
+module
 
+public import Littlewood.Generic
+public import Littlewood.SpecialPf
+
+@[expose] public section
 /-! Independent public statements using a sum over permutations and the
 two parities of the Pfaffian. These statements are also regression tests
 for the conventions in the more efficient recursive formulas. -/

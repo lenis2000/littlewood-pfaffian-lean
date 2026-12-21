@@ -1,6 +1,9 @@
-import Littlewood.FreeCoordinates
-import Littlewood.SpecialPf
+module
 
+public import Littlewood.FreeCoordinates
+public import Littlewood.SpecialPf
+
+@[expose] public section
 /-! Explicit boundary and bulk weights in four formal specializations. -/
 namespace LW
 open MvPowerSeries

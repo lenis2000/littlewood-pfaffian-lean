@@ -1,6 +1,9 @@
-import Littlewood.HoloTerms
-import Littlewood.EventualDomain
+module
 
+public import Littlewood.HoloTerms
+public import Littlewood.EventualDomain
+
+@[expose] public section
 namespace LW.Holo
 
 def eventualParams (p N : ℕ) : Params (D p) N where

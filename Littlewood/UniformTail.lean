@@ -1,6 +1,9 @@
-import Littlewood.Spin
-import Littlewood.Identities
+module
 
+public import Littlewood.Spin
+public import Littlewood.Identities
+
+@[expose] public section
 /-! One free end, permutation of the uniform columns and truncation at spin −1. -/
 namespace LW
 open Littlewood (Agree unitS sh twist twists prod)

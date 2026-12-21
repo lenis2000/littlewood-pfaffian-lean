@@ -1,5 +1,8 @@
-import Littlewood.RobbinsContinue
+module
 
+public import Littlewood.RobbinsContinue
+
+@[expose] public section
 /-!
 Subset expansion with free w, including w = −1. The proof first removes
 the spin normalization. Rational continuation then applies even where the
@@ -44,12 +47,12 @@ theorem rows_rat (k : ℕ) (ys : List F) : RatAt v (fun t => rows t k ys) := by
   refine sum _ (fun t => rowTerm t ys) ?_
   intro ms _
   by_cases hm : ∀ m ∈ ms, m ≤ 1
-  · simp only [rowTerm, if_pos hm, Rstar]
+  · simp only [rowTerm, ite_eq_left hm, Rstar]
     generalize ys.permutations = xs
     induction xs with
     | nil => exact const _ _
     | cons x xs ih => exact ((pairs x cross cross_rat).mul (const v _)).add ih
-  · simp only [rowTerm, if_neg hm]
+  · simp only [rowTerm, ite_eq_right hm]
     exact const _ _
 
 private theorem W_rat (P : F → Prop) (b : F → F → F) (f : F → List F → F)

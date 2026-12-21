@@ -1,6 +1,9 @@
-import Littlewood.Discs
-import Littlewood.SpinDifference
+module
 
+public import Littlewood.Discs
+public import Littlewood.SpinDifference
+
+@[expose] public section
 /-! Cutoff sums of the holomorphic extensions and their absolute tails. -/
 noncomputable section
 namespace LW.Holo
@@ -42,14 +45,14 @@ theorem Extends.weighted_eq (hf : Extends P U f) (a : ℝ) (k : ℕ) (ht : t ∈
     congrArg (fun x => a ^ partSize m * ‖x‖) (hf.eq k m hm t ht hi))
 
 theorem Extends.cut_hol (hf : Extends P U f) (k : ℕ) : DifferentiableOn ℂ (cut f k) U :=
-  DifferentiableOn.sum (A := f k) (fun m _ => hf.hol k m)
+  DifferentiableOn.fun_sum (A := f k) (fun m _ => hf.hol k m)
 
 theorem Extends.mass_cont (hf : Extends P U f) (k : ℕ) : ContinuousOn (mass f k) U :=
-  continuousOn_finset_sum _ (fun m _ => (hf.hol k m).continuousOn.norm)
+  continuousOn_finsetSum _ (fun m _ => (hf.hol k m).continuousOn.norm)
 
 theorem Extends.weighted_cont (hf : Extends P U f) (a : ℝ) (k : ℕ) :
     ContinuousOn (weighted a f k) U :=
-  continuousOn_finset_sum _ (fun m _ => continuousOn_const.mul (hf.hol k m).continuousOn.norm)
+  continuousOn_finsetSum _ (fun m _ => continuousOn_const.mul (hf.hol k m).continuousOn.norm)
 
 theorem Extends.tails (hf : Extends P U f) (h : Good P U) (a : ℝ) (ha : 1 < a)
     (ht : t ∈ U) (k K : ℕ) (hk : k ≤ K) :

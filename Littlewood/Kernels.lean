@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
 
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 /-!
 The Pfaffian entries and their one-variable reduction.
 
@@ -164,7 +167,6 @@ private theorem node_scale (x p a d t e w : F) (hp : p ≠ 0) :
     x * (d*(a*t) + (d*e)*(w*a)/p) = a*d/(p/x) * (t*p + e*w) := by
   rw [div_div_eq_mul_div]
   field_simp
-  ring
 
 /-- The last-column entry in eq:ks1, before solving for δ'. -/
 theorem bulk_node_of_mul (q z c δ ε δ' u : F)
@@ -201,6 +203,8 @@ private theorem psi_difference (q c u v : F) (hu : u - c ≠ 0)
     (hv : v - c ≠ 0) (hb : 1 - q*u*v ≠ 0) :
     (u-v)*(psi q c u * psi q c v)/(1-q*u*v) + (psi q c u - psi q c v) =
       (u-v)*q/(1-q*u*v) := by
+  apply (mul_right_inj' hb).mp
+  rw [mul_add, mul_div_cancel₀ _ hb, mul_div_cancel₀ _ hb]
   unfold psi
   field_simp
   ring

@@ -1,5 +1,8 @@
-import Littlewood.SignatureSeries
+module
 
+public import Littlewood.SignatureSeries
+
+@[expose] public section
 /-! A common summable majorant on a neighborhood. The geometric bound
 sums even over all words of the prescribed length, before sorting. -/
 namespace LW.Holo
@@ -49,7 +52,7 @@ private theorem geometric_words {r : ℝ} (hr : 0 ≤ r) (hr' : r < 1)
       obtain ⟨js,hj,rfl⟩ := Finset.mem_image.mp ht
       simp [b,hl js hj])
     rw [Finset.sum_product, pow_succ']
-    simp only [g, ← Finset.mul_sum, ← Finset.sum_mul]
+    simp only [← Finset.mul_sum, ← Finset.sum_mul]
     exact mul_le_mul ha hb (Finset.sum_nonneg (fun _ _ => pow_nonneg hr _))
       (tsum_nonneg (fun _ => pow_nonneg hr _))
 

@@ -1,5 +1,8 @@
-import Littlewood.Paper
+module
 
+public import Littlewood.Paper
+
+@[expose] public section
 /-! The uniform first column. No assumption on q-factorials beyond the
 length of the input alphabet enters the specialization. -/
 namespace LW

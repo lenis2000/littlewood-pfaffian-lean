@@ -1,6 +1,9 @@
-import Littlewood.ColumnSplit
-import Littlewood.LocalChain
+module
 
+public import Littlewood.ColumnSplit
+public import Littlewood.LocalChain
+
+@[expose] public section
 /-!
 The inverse and the bounded identity restricted to a fixed alphabet.
 The separating column is chosen from the alphabet *after* reflection.

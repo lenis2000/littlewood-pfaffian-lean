@@ -1,8 +1,11 @@
-import Littlewood.HoloSums
-import Littlewood.AnalyticBound
-import Littlewood.AnalyticBoundCompact
-import Littlewood.LocalSeries
+module
 
+public import Littlewood.HoloSums
+public import Littlewood.AnalyticBound
+public import Littlewood.AnalyticBoundCompact
+public import Littlewood.LocalSeries
+
+@[expose] public section
 /-! Local uniform bounds across coincidences. A single complex line separates
 the letters. Compactness on its boundary and a sum with fixed phases allow us
 to control an entire weighted absolute sum at every nearby centre. -/

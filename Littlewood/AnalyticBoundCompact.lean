@@ -1,5 +1,8 @@
-import Littlewood.UniformBoundTail
+module
 
+public import Littlewood.UniformBoundTail
+
+@[expose] public section
 namespace LW
 open Filter Topology
 

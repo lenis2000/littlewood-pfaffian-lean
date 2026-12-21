@@ -1,5 +1,8 @@
-import Littlewood.Shuffle
+module
 
+public import Littlewood.Shuffle
+
+@[expose] public section
 namespace Littlewood
 
 variable {X R : Type}
@@ -32,7 +35,7 @@ theorem tail {x : X} (a : Agree (x :: xs) f g) : Agree xs f g :=
 
 theorem shift {x : X} (a : Agree (x :: xs) f g) :
     Agree xs (Littlewood.shift x f) (Littlewood.shift x g) :=
-  fun zs sub => a (x :: zs) (sub.cons₂ x)
+  fun zs sub => a (x :: zs) (sub.cons_cons x)
 
 variable [Scalar R]
 
@@ -71,13 +74,13 @@ theorem sh_cancel_local (K : X → X → R) (f g h : Series X R) (hn : h [] = 1)
         (sh K (shift x f) (twist (fun y => K y x) h))
         (sh K (shift x g) (twist (fun y => K y x) h)) := by
       intro ys sub
-      have e := he (x :: ys) (sub.cons₂ x)
+      have e := he (x :: ys) (sub.cons_cons x)
       rw [sh, sh, other ys sub] at e
       exact Scalar.add_cancel e
     have shifted := ih _ _ _ (by simp [twist, prod, hn]) leading
     intro ys sub
     cases sub with
     | cons _ sub => exact lower _ sub
-    | cons₂ _ sub => exact shifted _ sub
+    | cons_cons _ sub => exact shifted _ sub
 
 end Littlewood

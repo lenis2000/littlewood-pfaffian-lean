@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Complex.AbsMax
+module
 
+public import Mathlib.Analysis.Complex.AbsMax
+
+@[expose] public section
 /-! Transfer a bound for a whole finite absolute tail from a circle to
 its centre. The phase is fixed at the centre before applying the maximum
 principle, so the same bound works regardless of the number of terms. -/
@@ -14,7 +17,7 @@ theorem circle_abs_sum {I : Type*} (S : Finset I) (f : I → ℂ → ℂ)
   have ha (i : I) : ‖a i‖ ≤ 1 := by
     by_cases h : f i 0 = 0
     · simp [a, h]
-    · simp [a, norm_div, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _),
+    · simp [a, Complex.norm_real,
         div_self (norm_ne_zero_iff.mpr h)]
   have he (i : I) : a i * f i 0 = (‖f i 0‖ : ℂ) := by
     by_cases h : f i 0 = 0
@@ -22,7 +25,7 @@ theorem circle_abs_sum {I : Type*} (S : Finset I) (f : I → ℂ → ℂ)
     · exact div_mul_cancel₀ _ h
   let g (z : ℂ) := ∑ i ∈ S, a i * f i z
   have hd : DifferentiableOn ℂ g (closedBall (0 : ℂ) r) :=
-    DifferentiableOn.sum (A := fun i z => a i * f i z)
+    DifferentiableOn.fun_sum (A := fun i z => a i * f i z)
       (fun i hi => (hol i hi).const_mul (a i))
   have edge : ∀ z ∈ frontier (ball (0 : ℂ) r), ‖g z‖ ≤ B := by
     rw [frontier_ball _ hr.ne']

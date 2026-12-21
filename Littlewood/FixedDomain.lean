@@ -1,5 +1,8 @@
-import Littlewood.HoloTerms
+module
 
+public import Littlewood.HoloTerms
+
+@[expose] public section
 /-! The analytic domain for a fixed, possibly unbounded, sequence of spins. -/
 namespace LW.Holo
 open Filter Topology

@@ -1,6 +1,9 @@
-import Littlewood.Bridge
-import Littlewood.ExplicitWeights
+module
 
+public import Littlewood.Bridge
+public import Littlewood.ExplicitWeights
+
+@[expose] public section
 /-! Grouped symmetrizations indexed by the multiplicities of the parts. -/
 namespace LW
 open Littlewood (prod twist sh unitS chain splits sumOver)
@@ -114,8 +117,8 @@ private theorem pick_nonzero (s n : ℕ) (g : ℕ → F) (hn : s ≤ n)
     funext m
     by_cases h : s = m
     · simp [h]
-    · simp only [if_neg h, hz m h]
-  conv_lhs => rw [pick, sum_pick, if_pos (show s < n+1 by omega)]
+    · simp only [ite_eq_right h, hz m h]
+  conv_lhs => rw [pick, sum_pick, ite_eq_left (show s < n+1 by omega)]
 
 omit [Field F] in
 private theorem split_size (xs : List F) (p : List F × List F) (hp : p ∈ splits xs) :
@@ -150,7 +153,7 @@ theorem paths_cons (q c : F) (w : ℕ → F) (cs : List (Column F)) (xs : List F
   intro p hp
   have hl := split_size xs p hp
   rw [pick_nonzero p.1.length _ _ (by omega)]
-  · simp only [if_true, show xs.length - p.1.length = p.2.length by omega, twist,
+  · simp only [ite_true, show xs.length - p.1.length = p.2.length by omega, twist,
       mul_assoc, sum_scale]
     rw [mul_comm (sumOver _ _)]
     simp only [sum_scale]
@@ -158,7 +161,7 @@ theorem paths_cons (q c : F) (w : ℕ → F) (cs : List (Column F)) (xs : List F
     intro ms _
     ring
   · intro m hm
-    simp only [if_neg hm, zero_mul, mul_zero, sum_z]
+    simp only [ite_eq_right hm, zero_mul, mul_zero, sum_z]
 
 theorem paths_eq_chain (q : F) (cs : List (Column F)) (xs : List F) :
     paths q cs xs =

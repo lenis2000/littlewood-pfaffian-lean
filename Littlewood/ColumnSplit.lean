@@ -1,7 +1,10 @@
-import Littlewood.FiniteSplit
-import Littlewood.Reflect
-import Littlewood.LocalShuffle
+module
 
+public import Littlewood.FiniteSplit
+public import Littlewood.Reflect
+public import Littlewood.LocalShuffle
+
+@[expose] public section
 /-!
 Forward and reflected one-column identities for the explicit Pfaffians.
 
@@ -130,6 +133,7 @@ theorem reflected_Lhat (q z c δ ε : F) (xs : List F) (good : Good q xs) (fits 
     have hn := good.nz u (sub.subset hu)
     have hf := fits u (sub.subset hu)
     field_simp
+    rw [mul_comm u c, div_self hf]
   · have eq : sharp w = twist (fun u => u⁻¹) w := by
       funext ys
       simp only [sharp, twist, w, List.length_map]
@@ -140,7 +144,6 @@ theorem reflected_Lhat (q z c δ ε : F) (xs : List F) (good : Good q xs) (fits 
     have hn := good.nz u (sub.subset hu)
     have hf := fits u (sub.subset hu)
     field_simp
-    exact mul_comm _ _
 
 theorem reflected_L (q z c δ ε : F) (xs : List F) (good : Good q xs)
     (fits : Fits c xs) (hnot : c ∉ xs) :
@@ -161,7 +164,6 @@ theorem reflected_L (q z c δ ε : F) (xs : List F) (good : Good q xs)
   unfold phi
   rw [show 1 - c*u⁻¹ = (u-c)/u by field_simp]
   field_simp
-  ac_rfl
 
 /-- In the uniform case c may belong to the alphabet. -/
 theorem reflected_V (q z c : F) (xs : List F) (good : Good q xs) (fits : Fits c xs) :
@@ -179,6 +181,5 @@ theorem reflected_V (q z c : F) (xs : List F) (good : Good q xs) (fits : Fits c 
   have hf := fits u (sub.subset hu)
   unfold phi
   field_simp
-  ac_rfl
 
 end LW

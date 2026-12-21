@@ -1,7 +1,10 @@
-import Littlewood.Paper
-import Littlewood.AbsoluteLimit
-import Littlewood.Open
+module
 
+public import Littlewood.Paper
+public import Littlewood.AbsoluteLimit
+public import Littlewood.Open
+
+@[expose] public section
 namespace LW
 open Filter Topology
 variable {F : Type} [NormedField F]
@@ -32,8 +35,8 @@ theorem contract_pair (s : ℕ → F) {u v : F} (hu : u ∈ contractDomain s)
     calc
       _ = (1-s i*u)*(1-s i*v) - (1-(s i)^2)*(1-u*v) := by ring
       _ = _ := by rw [bad, mul_zero, sub_zero]
-  have lt := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _)
-    ((b i (le_max_left _ _)).trans_lt hr) ((d i (le_max_right _ _)).trans ht.le)
+  have lt := (mul_le_of_le_one_right (norm_nonneg _)
+    ((d i (le_max_right _ _)).trans ht.le)).trans_lt ((b i (le_max_left _ _)).trans_lt hr)
   rw [← norm_mul, h, norm_one] at lt
   exact lt_irrefl _ lt
 

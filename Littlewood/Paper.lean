@@ -1,7 +1,10 @@
-import Littlewood.UniformTail
-import Littlewood.Geometric
-import Littlewood.PfParity
+module
 
+public import Littlewood.UniformTail
+public import Littlewood.Geometric
+public import Littlewood.PfParity
+
+@[expose] public section
 /-! Statements in terms of the spin symmetrization. Lists of columns run
 from the zero part to the maximal allowed part, endpoints included. -/
 namespace LW

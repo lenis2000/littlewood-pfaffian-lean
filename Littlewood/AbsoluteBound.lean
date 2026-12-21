@@ -1,5 +1,8 @@
-import Littlewood.Absolute
+module
 
+public import Littlewood.Absolute
+
+@[expose] public section
 namespace LW
 open Littlewood (sumOver splits prod)
 variable {F : Type} [NormedField F]
@@ -75,7 +78,7 @@ theorem absMass_tail (q : F) (xs : List F) (C : Column F → Prop)
       ∃ B : ℝ, ∀ cs, Tail C cs → absMass q cs ys ≤ B from this _ xs (.refl _) rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ys sub hn
     by_cases ne : ys = []
     · subst ys
@@ -85,7 +88,7 @@ theorem absMass_tail (q : F) (xs : List F) (C : Column F → Prop)
       | nil => exact le_rfl
       | cons c cs ind =>
         have e := separate q c cs [] (h0 c (h c List.mem_cons_self))
-        simp only [prod, norm_one, one_mul, splits, sumOver, List.length_nil, if_true,
+        simp only [prod, norm_one, one_mul, splits, sumOver, List.length_nil, ite_true,
           add_zero] at e
         exact e.trans (ind (fun a ha => h a (List.mem_cons_of_mem c ha)))
     let J := Column F × List (Column F)
@@ -97,12 +100,12 @@ theorem absMass_tail (q : F) (xs : List F) (C : Column F → Prop)
       intro p hp
       obtain ⟨size, hs, ht⟩ := info _ _ hp
       by_cases e : p.1.length = 0
-      · exact ⟨0, fun _ _ => by simp [rem, e]⟩
+      · exact ⟨0, fun _ _ => by simp only [rem, ite_eq_left e, le_refl]⟩
       obtain ⟨M, hM⟩ := hb _ (hs.trans sub)
       obtain ⟨D, hD⟩ := ih p.2.length (by omega) _ (ht.trans sub) rfl
       refine ⟨M * crossMass q p * D, ?_⟩
       rintro ⟨c,cs⟩ ⟨h, hcs⟩
-      simp only [rem, if_neg e, term]
+      simp only [rem, ite_eq_right e, term]
       have ha : 0 ≤ colMass q c p.1 := norm_nonneg _
       have hk : 0 ≤ crossMass q p := norm_nonneg _
       have hprod := prod_le c.1 p.2 (fun u hu => (hc c h u ((ht.trans sub).subset hu)).trans hr1.le)

@@ -1,5 +1,8 @@
-import Littlewood.ExplicitWeights
+module
 
+public import Littlewood.ExplicitWeights
+
+@[expose] public section
 /-!
 Specializations of the normalized and explicit column weights.
 
@@ -72,7 +75,7 @@ private theorem square_pow (a : F) (n : ℕ) : (a^2)^n = (a^n)^2 := by
 theorem dSlice_neg (a b θ : F) (m : ℕ) :
     dSlice (a^2) (-a) b θ m = poch (-θ*a) a m * poch (-b) a m := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     match m with
     | 0 => simp
     | 1 =>
@@ -80,7 +83,7 @@ theorem dSlice_neg (a b θ : F) (m : ℕ) :
       ring
     | n+2 =>
       rw [dSlice_rec, ih (n+1) (by omega), ih n (by omega)]
-      simp only [poch_succ, square_pow, pow_succ]
+      simp only [poch_succ, pow_succ]
       ring
 
 theorem Hnorm_at_zero (q c : F) (m : ℕ) :
@@ -160,7 +163,7 @@ theorem H_minus_one (q z : F) (m : ℕ) : H q z (-1) (m+1) = 0 := by
 
 theorem Hnorm_minus_one (q z : F) (m : ℕ) : Hnorm q z (-1) (m+1) = 0 := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     match m with
     | 0 => simp
     | 1 => simp [Hnorm_rec]

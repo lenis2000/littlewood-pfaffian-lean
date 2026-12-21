@@ -1,6 +1,9 @@
-import Littlewood.FixedDomain
-import Littlewood.Limsup
+module
 
+public import Littlewood.FixedDomain
+public import Littlewood.Limsup
+
+@[expose] public section
 namespace LW.Holo
 open Filter
 variable {N : ℕ}
@@ -13,8 +16,9 @@ theorem finiteMax_eq (s : ℕ → ℂ) (t : Point Fixed N) (hn : 0 < N) (ne : le
     finiteMax s t.2 hn = maxRatio s (letters t) ne := by
   funext i
   have h (r : ℝ) : finiteMax s t.2 hn i ≤ r ↔ maxRatio s (letters t) ne i ≤ r := by
-    rw [maxRatio_le]
-    simp [finiteMax,Finset.sup'_le_iff,letters]
+    rw [maxRatio_le, finiteMax]
+    erw [Finset.sup'_le_iff]
+    simp [letters]
   exact le_antisymm ((h _).mpr le_rfl) ((h _).mp le_rfl)
 
 /-- The real limsup is taken on an eventually bounded sequence. -/
@@ -26,7 +30,7 @@ theorem fixedDomain_iff_limsup (s : ℕ → ℂ) (t : Point Fixed N) (hn : 0 < N
   have ne : letters t ≠ [] := List.length_pos_iff.mp (by simpa)
   have eq := contractDomain_iff_limsup s (letters t) ne
   rw [finiteMax_eq s t hn ne]
-  simp only [fixedDomain, Set.mem_setOf_eq, and_congr_right_iff]
+  simp only [fixedDomain, Set.mem_ofPred_eq, and_congr_right_iff]
   intro _
   simpa [Fits,letters] using eq
 

@@ -1,5 +1,8 @@
-import Littlewood.Defect
+module
 
+public import Littlewood.Defect
+
+@[expose] public section
 /-! Descent of the cleared spin polynomial from the fraction field into the
 power series ring. Evaluation at sufficiently many constant spins suffices. -/
 namespace LW
@@ -9,8 +12,8 @@ variable {σ k F : Type} [Field k] [Field F] [Algebra (MvPowerSeries σ k) F]
 local notation "PS" => MvPowerSeries σ k
 local notation "ι" => algebraMap (MvPowerSeries σ k) F
 local notation "e" => scalarHom (σ := σ) (k := k) (F := F)
-local notation "cc" => MvPowerSeries.constantCoeff σ k
-local notation "j" => MvPowerSeries.C σ k
+local notation "cc" => MvPowerSeries.constantCoeff (σ := σ) (R := k)
+local notation "j" => MvPowerSeries.C (σ := σ) (R := k)
 
 private theorem descend_poly (p : Polynomial F) (S : Set k) (hS : S.Infinite)
     (h : ∀ a ∈ S, p.eval (e a) ∈ (ι).range) :
@@ -36,7 +39,7 @@ private theorem descend_poly (p : Polynomial F) (S : Set k) (hS : S.Infinite)
       omega
     have eq : C (ι x) + (X-C (e a))*u = q := by
       rw [hx, ← modByMonic_X_sub_C_eq_C_eval]
-      exact modByMonic_add_div _ (monic_X_sub_C _)
+      exact modByMonic_add_div q (X - C (e a))
     have hr : ∀ b ∈ T \ {a}, u.eval (e b) ∈ (ι).range := by
       rintro b ⟨hb,hne⟩
       have hn : b ≠ a := hne
@@ -48,7 +51,7 @@ private theorem descend_poly (p : Polynomial F) (S : Set k) (hS : S.Infinite)
         rw [map_inv₀,map_sub,← he,add_sub_cancel_left,inv_mul_cancel_left₀ hv]
       rw [hdiv]
       exact (ι).range.mul_mem ⟨_,rfl⟩ ((ι).range.sub_mem (ht b hb) ⟨_,rfl⟩)
-    obtain ⟨v,hv⟩ := ih u hu _ (hT.diff (Set.finite_singleton a)) hr
+    obtain ⟨v,hv⟩ := ih u hu _ (hT.sdiff (Set.finite_singleton a)) hr
     refine ⟨C x + (X-C (j a))*v, ?_⟩
     rw [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_X,
       Polynomial.map_C, Polynomial.map_C, hv]
@@ -69,7 +72,7 @@ theorem series_degrees (q z s : k) (cs : List k) (idx : List σ)
         Lhat (e q) (e z) (ι c) (ι δ) (ι ε) (idx.map (coord s)) := by
   obtain ⟨p,hp',hl,hr⟩ := infinite_degrees (F := F) q z s cs idx hd hs2 hp fit
   have h (δ ε : PS) : ∃ P : Polynomial PS, P.map ι = p δ ε := by
-    apply descend_poly _ _ (Set.infinite_univ.diff (Set.finite_singleton s⁻¹))
+    apply descend_poly _ _ (Set.infinite_univ.sdiff (Set.finite_singleton s⁻¹))
     intro a ha
     have hn : 1-cc (j a)*s ≠ 0 := by
       simp only [MvPowerSeries.constantCoeff_C]
@@ -88,7 +91,7 @@ theorem series_degrees (q z s : k) (cs : List k) (idx : List σ)
     Polynomial.map_sub, hP, hP]
   exact hp' δ ε
 
-private def origin (R : Type) [CommRing R] :
+def origin (R : Type) [CommRing R] :
     Polynomial (Polynomial R) →+* Polynomial (Polynomial R) :=
   (C.comp C).comp ((evalRingHom (0 : R)).comp (evalRingHom (0 : Polynomial R)))
 

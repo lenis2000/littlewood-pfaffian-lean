@@ -1,8 +1,11 @@
-import Littlewood.Removal
-import Littlewood.SignatureMajorant
-import Littlewood.EventualGood
-import Littlewood.FixedLimsup
+module
 
+public import Littlewood.Removal
+public import Littlewood.SignatureMajorant
+public import Littlewood.EventualGood
+public import Littlewood.FixedLimsup
+
+@[expose] public section
 /-! The analytic proposition and corollary. All coordinates of the product
 space vary jointly. The values of the summands at repeated letters are their
 holomorphic extensions. The same convention is forced for the Pfaffian. -/
@@ -42,7 +45,7 @@ theorem eventualDomain_iff (p N : ℕ) (t : Point (D p) N) :
     t ∈ eventualDomain p N ↔
     poch t.1.1 t.1.1 N ≠ 0 ∧ ∀ j, (∀ i : Fin p, 1 - t.1.2.2.2.2.2 i * t.2 j ≠ 0) ∧
       ‖t.2 j - t.1.2.2.2.2.1‖ < ‖1 - t.1.2.2.2.2.1 * t.2 j‖ := by
-  simp only [eventualDomain, Set.mem_setOf_eq, mem_contract_eventual, phi, norm_div]
+  simp only [eventualDomain, Set.mem_ofPred_eq, mem_contract_eventual, phi, norm_div]
   refine and_congr_right (fun _ => forall_congr' (fun j => and_congr_right (fun _ => ?_)))
   constructor
   · rintro ⟨hne,h⟩

@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-! Recurrences and specializations of the column weights. -/
 namespace LW
 variable {F G : Type*} [CommRing F] [CommRing G]

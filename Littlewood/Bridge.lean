@@ -1,7 +1,10 @@
-import Littlewood.Shuffle
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Basic
+module
 
+public import Littlewood.Shuffle
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+
+@[expose] public section
 /-! Scalar and finite product interface between the shuffle and Mathlib. -/
 namespace LW
 

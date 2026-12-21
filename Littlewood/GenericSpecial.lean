@@ -1,7 +1,10 @@
-import Littlewood.Generic
-import Littlewood.Gavrilova
-import Littlewood.HallLittlewood
+module
 
+public import Littlewood.Generic
+public import Littlewood.Gavrilova
+public import Littlewood.HallLittlewood
+
+@[expose] public section
 /-!
 Formal specializations over the independent coefficient field of `Generic`.
 The index `.col 0` gives the spin at zero, `middle m` the next m spins, and

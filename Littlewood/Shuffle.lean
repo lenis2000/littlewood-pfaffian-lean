@@ -1,5 +1,8 @@
-import Std
+module
 
+public import Std
+
+@[expose] public section
 /-! A minimal scalar interface for the shuffle reduction. -/
 namespace Littlewood
 
@@ -247,7 +250,7 @@ theorem sh_one (K : X → X → R) (f : Series X R) : sh K f unitS = f := by
   | nil => simp [sh, unitS]
   | cons x xs ih =>
     have hz : shift x unitS = fun _ => (0 : R) := rfl
-    simpa only [sh, twist_unit, hz, sh_zero_right, Scalar.add_zero] using ih (shift x f)
+    simpa only [sh, twist_unit, hz, sh_zero_right, Scalar.add_zero] using! ih (shift x f)
 
 theorem one_sh (K : X → X → R) (f : Series X R) : sh K unitS f = f := by
   funext xs
@@ -255,7 +258,7 @@ theorem one_sh (K : X → X → R) (f : Series X R) : sh K unitS f = f := by
   | nil => simp [sh, unitS]
   | cons x xs ih =>
     have hz : shift x unitS = fun _ => (0 : R) := rfl
-    simpa only [sh, twist_unit, hz, sh_zero_left, zero_add] using ih (shift x f)
+    simpa only [sh, twist_unit, hz, sh_zero_left, zero_add] using! ih (shift x f)
 
 end Littlewood
 

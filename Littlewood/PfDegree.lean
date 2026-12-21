@@ -1,6 +1,9 @@
-import Littlewood.Pfaffian
-import Littlewood.Kernels
+module
 
+public import Littlewood.Pfaffian
+public import Littlewood.Kernels
+
+@[expose] public section
 /-!
 Interpolation in the parameter of the initial column.
 
@@ -92,8 +95,8 @@ theorem sub (a : SameTop n p q) (b : SameTop n r s) : SameTop n (p-r) (q-s) :=
 
 theorem mul (a : SameTop n p q) (b : SameTop m r s) : SameTop (n+m) (p*r) (q*s) :=
   ⟨natDegree_mul_le_of_le a.left b.left, natDegree_mul_le_of_le a.right b.right,
-   by rw [coeff_mul_of_natDegree_le a.left b.left,
-          coeff_mul_of_natDegree_le a.right b.right, a.top, b.top]⟩
+   by rw [coeff_mul_add_eq_of_natDegree_le a.left b.left,
+          coeff_mul_add_eq_of_natDegree_le a.right b.right, a.top, b.top]⟩
 
 end SameTop
 

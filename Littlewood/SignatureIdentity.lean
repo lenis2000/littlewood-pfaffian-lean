@@ -1,7 +1,10 @@
-import Littlewood.InfiniteSum
-import Littlewood.FreeCoordinates
-import Littlewood.Spec
+module
 
+public import Littlewood.InfiniteSum
+public import Littlewood.FreeCoordinates
+public import Littlewood.Spec
+
+@[expose] public section
 /-! The formal identities as sums over all decreasing signatures.
 The per-signature weights and spin functions agree with every large enough
 finite cutoff. Each coefficient is a finite sum, with no selected ordering. -/

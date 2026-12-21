@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: A Pfaffian Littlewood identity for inhomogeneous spin Hall–Littlewood functions
+  description: >-
+    For every number of variables, a weighted sum of inhomogeneous spin
+    Hall–Littlewood functions over weakly decreasing signatures with nonnegative
+    parts equals a Pfaffian times explicit products. With an arbitrary finite
+    prefix of column parameters and a constant tail, each coefficient in the
+    transformed variables stabilizes as the bound on the largest part grows.
+    Under the uniform choice of weights the Pfaffian formula is independent
+    of the column parameters. For bounded parts and independent parameters
+    at the two ends, the finite sum equals a sum over subsets of the variables,
+    with a product of two Pfaffians in each term. The project also proves
+    specializations and analytic versions with absolute local uniform
+    convergence under a strict contraction condition on the tail.
+  # OPEN before submission. Confirm the human formalization authors and
+  # responsible maintainers separately. Git authorship alone cannot establish either role.
+  # OPEN. ORCID is optional and omitted pending a decision by the people named.
+  authors: ["OPEN — confirm formalization authors"]
+  responsible_maintainers: ["OPEN — confirm responsible maintainers"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05E05"]
+
+sources:
+  - title: A Pfaffian Littlewood identity for inhomogeneous spin Hall--Littlewood functions
+    type: paper
+    relationship: formalizes
+    # OPEN. The source byline reads "LP". Confirm the full bibliographic
+    # name and add a stable publication identifier or URL when available.
+    authors: ["LP"]
+    location: "Manuscript labels thm:four, cor:uniform, thm:bounded and cor:bounded-uniform"
+    note: >-
+      The README gives the manuscript fingerprint and a cross-reference
+      from the remaining statement labels to the Lean development.
+
+status:
+  scope: >-
+    Comparator covers four identities over independent indeterminates over
+    the rationals. The two formal identities use a nonempty finite prefix
+    and a constant tail. The bounded identities allow arbitrary columns,
+    with maximum part at least one for the two-boundary formula and at least
+    zero for its uniform version. All four include the empty alphabet.
+    The README indexes additional Lean results on specializations, modified
+    Robbins polynomials and analytic continuation. Those results lie outside
+    the four Comparator declarations. Literature comparisons and priority
+    claims lie outside the formalization.
+  # The deliberate proof holes in Challenge.lean are excluded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents wrote the Lean definitions and proofs from the manuscript,
+        tested them with Lean and Mathlib 4.19.0, and checked finite examples
+        with exact rational arithmetic in Python.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the development to Lean 4.37.1 and Mathlib
+        v4.37.1 and prepared the standalone Challenge and matching Solution.
+  # OPEN. Confirm this account of the workflow and disclose any further
+  # material tools, model roles or human contributions before submission.
+  notes: >-
+    An AI agent wrote the formalization. The agents divided the work by
+    mathematical topic, checked dependencies and compared the formal
+    statements with the manuscript.
+
+fidelity:
+  divergences: >-
+    No known change to the four mathematical claims. The formal identities
+    express equality of power series by eventual equality of every coefficient
+    of the cutoffs. The Lean proof follows the manuscript's second proof,
+    interpolating a finite column identity before taking the formal limit.
+    In the bounded formulas a signature is encoded by its multiplicities,
+    including the multiplicity of zero.
+
+review:
+  # OPEN. Confirm any additional human or independent review and its scope.
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: >-
+    Codex agents cross-checked the formal and analytic hypotheses and
+    conclusions against the manuscript and reviewed the finite interpolation
+    and coefficient stabilization arguments. No human review is claimed.
+
+alignment:
+  namespace: LittlewoodPfaffian
+  statements:
+    - source: "thm:four"
+      lean: LittlewoodPfaffian.four_expanded
+      module: Solution
+      note: The second input m gives a prefix of length m + 1, including column zero.
+    - source: "cor:uniform"
+      lean: LittlewoodPfaffian.uniform_expanded
+      module: Solution
+      note: The prefix has length m + 1 and every column has the uniform weights.
+    - source: "thm:bounded"
+      lean: LittlewoodPfaffian.bounded_expanded
+      module: Solution
+      note: The second input m counts inner columns, giving maximum part m + 1.
+    - source: "cor:bounded-uniform"
+      lean: LittlewoodPfaffian.bounded_uniform_expanded
+      module: Solution
+      note: The second input k is the maximum part, including k = 0.

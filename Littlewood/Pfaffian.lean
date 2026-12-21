@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-!
 Ordered Pfaffians. The exterior multiplication operator W b selects one
 partner, with alternating signs. Each index appears once. A border is the
@@ -78,7 +81,7 @@ theorem W_anti (a b : I → R) (f : SeqF I R) (xs : List I) :
     rw [W_cons, W_cons, head_W, head_W, W_sub, W_sub, W_scale, W_scale, ih]
     ring
 
-private def pfAux (A : I → I → R) : ℕ → SeqF I R
+def pfAux (A : I → I → R) : ℕ → SeqF I R
   | 0 => fun xs => if xs.isEmpty then 1 else 0
   | n+1 => fun xs => match xs with
     | [] => 1
@@ -87,7 +90,7 @@ private def pfAux (A : I → I → R) : ℕ → SeqF I R
 private theorem pfAux_stable (A : I → I → R) (n : ℕ) (xs : List I)
     (h : xs.length ≤ n) : pfAux A n xs = pfAux A xs.length xs := by
   induction n using Nat.strong_induction_on generalizing xs with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => cases xs <;> simp_all
     | succ n =>

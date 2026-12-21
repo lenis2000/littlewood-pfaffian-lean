@@ -1,6 +1,9 @@
-import Littlewood.HolomorphicLimit
-import Mathlib.Analysis.SpecificLimits.Normed
+module
 
+public import Littlewood.HolomorphicLimit
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 /-! Local geometric tail bounds for partial sums and absolute sums. -/
 namespace LW
 open Filter Topology

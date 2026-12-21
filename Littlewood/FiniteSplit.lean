@@ -1,8 +1,11 @@
-import Littlewood.Node
-import Littlewood.PfDegree
-import Littlewood.Interpolation
-import Littlewood.SplitSum
+module
 
+public import Littlewood.Node
+public import Littlewood.PfDegree
+public import Littlewood.Interpolation
+public import Littlewood.SplitSum
+
+@[expose] public section
 /-!
 The finite one-column Pfaffian identity. Everything is evaluated in an
 infinite field. The variables in the alphabet are distinct. The additional

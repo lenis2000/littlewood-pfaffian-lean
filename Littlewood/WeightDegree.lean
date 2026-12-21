@@ -1,6 +1,9 @@
-import Littlewood.Weights
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+module
 
+public import Littlewood.Weights
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+
+@[expose] public section
 /-! Degree bounds for the column weights as polynomials in the spin. -/
 namespace LW
 open Polynomial
@@ -60,7 +63,7 @@ private theorem mul_lt {p r : F[X]} {i j : ℕ}
 theorem degree_d_sub (q z δ ε : F) (n : ℕ) :
     (d (C q) (C z) X (C δ) (C ε) n - d (C q) (C z) X 0 0 n).degree < n := by
   induction n using stepInd with
-  | h₀ => simp; exact WithBot.bot_lt_coe 0
+  | h₀ => simp
   | h₁ =>
     rw [d_one, d_one, add_zero, add_sub_cancel_left]
     exact degree_C_le.trans_lt (WithBot.coe_lt_coe.mpr Nat.zero_lt_one)

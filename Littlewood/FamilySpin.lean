@@ -1,5 +1,8 @@
-import Littlewood.Family
+module
 
+public import Littlewood.Family
+
+@[expose] public section
 /-! Regular representatives for the spin functions of a varying alphabet. -/
 namespace LW.Family
 open LW.Moments (row)
@@ -106,7 +109,7 @@ theorem sym_nice (hq : q ∈ A) (ws : List (T → F → F)) (hw : ∀ w ∈ ws, 
   induction ws with
   | nil =>
     refine ⟨_, Nice.card (fun n => if n = 0 then 1 else 0)
-      (fun n => by dsimp; split; exact A.one_mem; exact A.zero_mem), ?_⟩
+      (fun n => by split; exact A.one_mem; exact A.zero_mem), ?_⟩
     intro t _ ys hd _
     simp only [List.toFinset_card_of_nodup hd]
     cases ys <;> simp [sym, Littlewood.unitS]

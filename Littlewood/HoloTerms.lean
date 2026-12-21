@@ -1,7 +1,11 @@
-import Littlewood.FamilySpin
-import Littlewood.Analytic
-import Littlewood.CircleBound
+module
 
+public import Littlewood.FamilySpin
+public import Littlewood.Analytic
+public import Littlewood.CircleBound
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+
+@[expose] public section
 /-! Jointly holomorphic representatives, one for each signature. -/
 noncomputable section
 namespace LW.Holo
@@ -111,7 +115,7 @@ private theorem uniform_hol (h : Good P U) (i m : ℕ) (hm : m ≤ N) :
     DifferentiableOn ℂ (fun t => H (P.q t) (P.z t) (P.s t i) m) U := by
   unfold H
   simp only [div_eq_mul_inv]
-  apply DifferentiableOn.sum
+  apply DifferentiableOn.fun_sum
   intro r hr
   have h₁ := poch_hol (h.hs i).neg h.hq
   have h₂ := poch_hol h.hq h.hq
@@ -128,7 +132,7 @@ private theorem d_hol (h : Good P U) (m : ℕ) :
   have one := differentiableOn_const (𝕜 := ℂ) (s := U) (1 : ℂ)
   induction m using Nat.twoStepInduction with
   | zero => simpa only [d_zero] using one
-  | one => simpa only [d_one] using (one.sub (b.mul c)).add h.hd
+  | one => simp only [d_one]; exact (one.sub (b.mul c)).add h.hd
   | more n i j =>
     simp only [d_rec]
     exact (((one.sub b).mul (one.add (c.mul (a.pow _)))).mul j).add

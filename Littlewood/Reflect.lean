@@ -1,7 +1,10 @@
-import Littlewood.Node
-import Littlewood.Bridge
-import Littlewood.Weights
+module
 
+public import Littlewood.Node
+public import Littlewood.Bridge
+public import Littlewood.Weights
+
+@[expose] public section
 /-!
 Reflection of the shuffle on a finite alphabet. Inverting variables reverses
 the kernel. We reflect the two linear twists before dividing by any column
@@ -23,7 +26,6 @@ theorem K_inv (q u v : F) (hu : u ≠ 0) (hv : v ≠ 0) :
   unfold K
   rw [← mul_div_mul_right _ _ (mul_ne_zero hu hv)]
   congr 1 <;> field_simp
-  ring
 
 theorem Regular.inv {q : F} {xs : List F} (reg : Regular q xs)
     (hn : ∀ u ∈ xs, u ≠ 0) (hq : ∀ u ∈ xs, ∀ v ∈ xs, u ≠ v → u*v ≠ q) :
@@ -74,7 +76,7 @@ theorem sh_transport (a : I → J) (B : J → J → F) (B' : I → I → F) (xs 
     congr 1
     · apply ih hT
       · intro ys hy
-        exact hf (x::ys) (hy.cons₂ x)
+        exact hf (x::ys) (hy.cons_cons x)
       · intro ys hy
         unfold twist
         rw [hg ys (hy.cons x)]
@@ -89,7 +91,7 @@ theorem sh_transport (a : I → J) (B : J → J → F) (B' : I → I → F) (xs 
         apply prod_transport
         exact fun i hi => hB x List.mem_cons_self i (List.mem_cons_of_mem x (hy.subset hi))
       · intro ys hy
-        exact hg (x::ys) (hy.cons₂ x)
+        exact hg (x::ys) (hy.cons_cons x)
 
 theorem sharp_sh (q : F) (f g : List F → F) (xs : List F) (hn : ∀ u ∈ xs, u ≠ 0) :
     sharp (sh (K q) f g) xs = sh (K q) (sharp g) (sharp f) xs := by
@@ -114,7 +116,6 @@ theorem sharp_twist_sub (c : F) (f : List F → F) (xs : List F)
   intro u hu
   have h := hn u hu
   field_simp
-  ring
 
 theorem sharp_twist_one_sub (c : F) (f : List F → F) (xs : List F)
     (hn : ∀ u ∈ xs, u ≠ 0) :
@@ -134,6 +135,6 @@ theorem sharp_sharp (f : List F → F) (xs : List F) (hn : ∀ u ∈ xs, u ≠ 0
           one_mul, ih (fun u hu => hn u (List.mem_cons_of_mem x hu))]
   unfold sharp
   rw [prod_transport _ _ (fun u => u) xs (fun u _ => inv_inv u), ← mul_assoc, hp, one_mul]
-  simp [List.map_map, Function.comp_def]
+  simp [List.map_map]
 
 end LW

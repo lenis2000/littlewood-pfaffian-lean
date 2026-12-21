@@ -1,6 +1,9 @@
-import Littlewood.Signature
-import Littlewood.SeriesLimit
+module
 
+public import Littlewood.Signature
+public import Littlewood.SeriesLimit
+
+@[expose] public section
 /-! Arbitrary scalar weights on decreasing signatures, summed coefficientwise. -/
 namespace LW
 open MvPowerSeries
@@ -107,24 +110,24 @@ the support gives the same answer, independently of the exhaustion. -/
 def SignatureSum (N : ℕ) (P : List ℕ → MvPowerSeries σ k) (w : List ℕ → k)
     (g : MvPowerSeries σ k) : Prop :=
   ∀ d : σ →₀ ℕ, ∃ S : Finset (List ℕ),
-    (∀ js, IsSignature N js → js ∉ S → w js * coeff k d (P js) = 0) ∧
+    (∀ js, IsSignature N js → js ∉ S → w js * coeff d (P js) = 0) ∧
     ∀ T : Finset (List ℕ), S ⊆ T → (∀ js ∈ T, IsSignature N js) →
-      coeff k d g = ∑ js ∈ T, w js * coeff k d (P js)
+      coeff d g = ∑ js ∈ T, w js * coeff d (P js)
 
 theorem signature_sum (N p : ℕ) (P : List ℕ → MvPowerSeries σ k) (w : List ℕ → k)
     (ho : ∀ js, IsSignature N js → (↑js.sum : ℕ∞) ≤ (P js).order + ↑(N*p + N.choose 2)) :
     ∃ g : MvPowerSeries σ k, SignatureSum N P w g ∧
       ∀ (d : σ →₀ ℕ) (n : ℕ), N*p + N.choose 2 + d.degree < n →
-        coeff k d g = ∑ js ∈ signatureSet (p+n) N, w js * coeff k d (P js) := by
+        coeff d g = ∑ js ∈ signatureSet (p+n) N, w js * coeff d (P js) := by
   let r := N*p + N.choose 2
   let S := fun d : σ →₀ ℕ => signatureSet (r+d.degree+1) N
-  let g : MvPowerSeries σ k := fun d => ∑ js ∈ S d, w js * coeff k d (P js)
-  have hz (d : σ →₀ ℕ) : ∀ js, IsSignature N js → js ∉ S d → w js * coeff k d (P js) = 0 := by
+  let g : MvPowerSeries σ k := fun d => ∑ js ∈ S d, w js * coeff d (P js)
+  have hz (d : σ →₀ ℕ) : ∀ js, IsSignature N js → js ∉ S d → w js * coeff d (P js) = 0 := by
     intro js hj hn
     suffices (↑d.degree : ℕ∞) < (P js).order by rw [coeff_of_lt_order this, mul_zero]
     by_contra! h
     have hh := (ho js hj).trans (add_le_add h le_rfl)
-    rw [← ENat.coe_add, ENat.coe_le_coe] at hh
+    rw [← ENat.natCast_add, ENat.natCast_le_natCast] at hh
     apply hn
     refine (mem_signatureSet _ _ _).mpr ⟨hj, ?_⟩
     intro a ha
@@ -164,7 +167,7 @@ theorem arbitrary_signature_sum (q s : k) (pre : List k) (idx : List σ)
   refine ⟨P,hP,?_⟩
   intro w
   obtain ⟨g,hg,hcut⟩ := signature_sum idx.length pre.length P w ho
-  let t := fun n => ∑ js ∈ signatureSet (pre.length+n) idx.length, C σ k (w js) * P js
+  let t := fun n => ∑ js ∈ signatureSet (pre.length+n) idx.length, C (σ := σ) (R := k) (w js) * P js
   refine ⟨g,hg,t,g,idx.length*pre.length + idx.length.choose 2,?_,rfl,?_⟩
   · intro n
     unfold t signatureSet

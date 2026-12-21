@@ -1,5 +1,8 @@
-import Littlewood.Pfaffian
+module
 
+public import Littlewood.Pfaffian
+
+@[expose] public section
 /-! Size, signs and homogeneity of the ordered Pfaffian with a first border. -/
 namespace LW
 variable {I R : Type} [CommRing R]

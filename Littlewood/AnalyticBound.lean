@@ -1,6 +1,9 @@
-import Littlewood.UniformBoundColumns
-import Littlewood.UniformBoundTail
+module
 
+public import Littlewood.UniformBoundColumns
+public import Littlewood.UniformBoundTail
+
+@[expose] public section
 namespace LW
 open Filter Topology
 variable {F : Type} [NormedField F] {ι : Type*} {l : Filter ι} {I : Type} [Finite I]

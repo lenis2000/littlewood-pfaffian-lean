@@ -1,16 +1,15 @@
-import Littlewood.Formal
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.Tactic.NormNum
+module
 
+public import Littlewood.Formal
+public import Littlewood.Interface
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 /-! Independent indeterminates. The four public theorems have only natural
 number inputs. The formal alphabet uses exactly n variables. -/
 namespace LW.Generic
 noncomputable section
-
-inductive Name where
-  | q | z | delta | eps | delta' | eps' | tail
-  | col (i : ℕ)
-  | u (i : ℕ)
 
 abbrev Polys := MvPolynomial Name ℚ
 abbrev Coeff := FractionRing Polys

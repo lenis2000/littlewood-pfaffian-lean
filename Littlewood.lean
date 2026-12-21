@@ -1,41 +1,50 @@
-import Littlewood.GenericSpecial
-import Littlewood.Appendix
-import Littlewood.DefectRing
-import Littlewood.Gavrilova
-import Littlewood.HallLittlewood
-import Littlewood.RobbinsExpanded
-import Littlewood.Rogers
-import Littlewood.SignatureIdentity
-import Littlewood.GeneratingProduct
-import Littlewood.Spec
-import Littlewood.SeriesSpecial
-import Littlewood.FormalOrder
-import Littlewood.Limsup
-import Littlewood.Group
-import Littlewood.Sign
-import Littlewood.Robbins
-import Littlewood.TailExample
-import Littlewood.ZeroPart
-import Lean.Util.CollectAxioms
+module
 
-/-! The build rejects any nonstandard axiom in any theorem of a
-Littlewood module. Traverse the shared dependency graph once. -/
-open Lean in
-run_cmd do
+public import Littlewood.GenericSpecial
+public import Littlewood.Appendix
+public import Littlewood.DefectRing
+public import Littlewood.Gavrilova
+public import Littlewood.HallLittlewood
+public import Littlewood.RobbinsExpanded
+public import Littlewood.Rogers
+public import Littlewood.SignatureIdentity
+public import Littlewood.GeneratingProduct
+public import Littlewood.Spec
+public import Littlewood.SeriesSpecial
+public import Littlewood.FormalOrder
+public import Littlewood.Limsup
+public import Littlewood.Group
+public import Littlewood.Sign
+public import Littlewood.Robbins
+public import Littlewood.TailExample
+public import Littlewood.ZeroPart
+public meta import Lean.Elab.Command
+public meta import Lean.Util.CollectAxioms
+
+open Lean
+
+/-- Audit all theorems in the imported project modules. Lean stores their
+transitive dependencies on axioms when it writes each module. The verifier runs
+this again with private declarations and the Solution in scope. -/
+public meta def Littlewood.audit : Elab.Command.CommandElabM Unit := do
   let env ← getEnv
-  let mut roots := #[]
-  let mut count := 0
+  let mut axioms : Array Name := #[]
+  let mut count : Nat := 0
+  let mut roots : Nat := 0
   for name in env.header.moduleNames, info in env.header.moduleData do
-    if (`Littlewood).isPrefixOf name then
-      for decl in info.constants do
-        if decl.isTheorem then roots := roots.push decl.name
+    if (`Littlewood).isPrefixOf name || name == `Solution then
       count := count + 1
-  if roots.isEmpty then throwError "No Littlewood declarations imported"
-  let (_, result) := ((roots.forM CollectAxioms.collect).run env).run {}
-  for ax in result.axioms do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-      throwError "Unapproved logical dependency {ax}"
-  logInfo m!"Audited {roots.size} theorem declarations in {count} modules. Axioms {result.axioms}"
+      for decl in info.constants do
+        if decl.isTheorem || decl.isAxiom then
+          roots := roots + 1
+          for ax in ← collectAxioms decl.name do
+            unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+              throwError "Unapproved logical dependency {ax} in {decl.name}"
+            unless axioms.contains ax do axioms := axioms.push ax
+  if roots == 0 then throwError "No Littlewood theorems imported"
+  logInfo m!"Audited {roots} theorem declarations in {count} modules. Axioms {axioms}"
+
+run_cmd Littlewood.audit
 
 #print axioms LW.Generic.four
 #print axioms LW.Generic.uniform

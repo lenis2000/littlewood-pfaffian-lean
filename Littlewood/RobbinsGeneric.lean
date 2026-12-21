@@ -1,6 +1,9 @@
-import Littlewood.Generic
-import Littlewood.RobbinsW
+module
 
+public import Littlewood.Generic
+public import Littlewood.RobbinsW
+
+@[expose] public section
 /-! The Robbins subset formulas over independent rational-function variables.
 The parameter named z here is independent of all letters. -/
 namespace LW.Generic

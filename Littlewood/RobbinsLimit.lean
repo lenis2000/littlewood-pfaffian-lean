@@ -1,5 +1,8 @@
-import Littlewood.RobbinsRegular
+module
 
+public import Littlewood.RobbinsRegular
+
+@[expose] public section
 /-!
 Unbounded Robbins sums at arbitrary w, including −1. After the bounded
 subset expansion the nonempty reflected blocks gain at least the cutoff
@@ -24,7 +27,7 @@ private theorem prod_power (ys : List F) (h : ∀ u ∈ ys, ∃ y : MvPowerSerie
     obtain ⟨y,_,hy⟩ := ih (fun v hv => h v (List.mem_cons_of_mem u hv))
     exact ⟨x*y, fun _ => by
       rw [LW.order_mul]
-      exact ho.trans (le_add_of_nonneg_right (zero_le _)),
+      exact ho.trans (le_add_of_nonneg_right zero_le),
       fun n => by rw [prod, hy, map_mul, hx, mul_pow]⟩
 
 variable [IsFractionRing (MvPowerSeries σ k) F]
@@ -43,22 +46,22 @@ private theorem linear_ne (v : k) (i j : σ) (h : i ≠ j) :
   classical
   let d := Finsupp.single i 1
   have hn : d ≠ 0 := by simp [d]
-  have hz : coeff k d ((X i : MvPowerSeries σ k) * X j) = 0 := by
+  have hz : coeff d ((X i : MvPowerSeries σ k) * X j) = 0 := by
     apply coeff_of_lt_order
     rw [LW.order_mul, X, X, order_monomial_of_ne_zero one_ne_zero,
       order_monomial_of_ne_zero one_ne_zero, Finsupp.degree_single, Finsupp.degree_single]
     norm_num [d]
-  change denW (ι (C σ k v)) _ _ ≠ 0 ∧ _ + ι (C σ k v) ≠ 0
+  change denW (ι (C (σ := σ) (R := k) v)) _ _ ≠ 0 ∧ _ + ι (C (σ := σ) (R := k) v) ≠ 0
   rw [denW, mul_assoc, ← map_mul, ← map_mul, ← map_add, ← map_add, ← map_add,
       map_ne_zero_iff _ (IsFractionRing.injective _ _), map_ne_zero_iff _ (IsFractionRing.injective _ _)]
   constructor
   · intro he
-    have hc := congrArg (coeff k d) he
+    have hc := congrArg (coeff d) he
     simp only [map_add, coeff_C_mul, hz, mul_zero, add_zero, map_zero] at hc
     simp [d, coeff_index_single_X, h] at hc
   · intro he
-    have hc := congrArg (coeff k d) he
-    simp only [map_add, coeff_C, if_neg hn, add_zero, map_zero] at hc
+    have hc := congrArg (coeff d) he
+    simp only [map_add, coeff_C, ite_eq_right hn, add_zero, map_zero] at hc
     simp [d, coeff_index_single_X, h] at hc
 
 theorem vars_allowed (v : k) (idx : List σ) :

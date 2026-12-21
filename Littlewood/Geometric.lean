@@ -1,6 +1,9 @@
-import Littlewood.Contraction
-import Mathlib.Analysis.SpecificLimits.Normed
+module
 
+public import Littlewood.Contraction
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 /-! Geometric contraction of columns after an arbitrary finite prefix. -/
 namespace LW
 open Filter Topology

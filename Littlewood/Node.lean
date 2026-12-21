@@ -1,6 +1,9 @@
-import Littlewood.PfSymmetry
-import Littlewood.Kernels
+module
 
+public import Littlewood.PfSymmetry
+public import Littlewood.Kernels
+
+@[expose] public section
 /-! Regular finite alphabets and the evaluation of the normalized Pfaffian
 at a spectral variable. The variable is put first, so the other scaling
 factors are the negatives of the paper's psi. -/
@@ -134,7 +137,6 @@ theorem Lhat_node (q z c δ ε : F) (xs : List F)
     rw [bulk_skew q z c δ ε i c, bulk_node q z c δ ε i hd hh.1 hh.2]
     change -psi q c i * (-(t / psi q c i * border z (q*c) δ' i) / t) = _
     field_simp
-    ring
   have aeq (i : F) (hmem : i ∈ xs) (j : F) (hj : j ∈ xs) :
       scaleK h (update A b g) i j = bulk q z (q*c) δ' (q*ε) i j := by
     by_cases e : i = j
@@ -151,8 +153,7 @@ theorem Lhat_node (q z c δ ε : F) (xs : List F)
   rw [bordered_scale] at small
   unfold Lhat
   rw [pref, bordered_node A g b c t (border_node z c δ) row, ← small]
-  unfold t
+  unfold t h
   field_simp
-  ring
 
 end LW

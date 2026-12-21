@@ -1,6 +1,9 @@
-import Littlewood.UniformBoundFamily
-import Littlewood.Analytic
+module
 
+public import Littlewood.UniformBoundFamily
+public import Littlewood.Analytic
+
+@[expose] public section
 namespace LW.Family
 open Littlewood (prod)
 open Filter Topology
@@ -61,13 +64,17 @@ theorem factors {u : ι → F} {u₀ : F} (hu : Tendsto u l (𝓝 u₀)) (hs : 1
     filter_upwards [h.eventually_ne hs] with t a c hc
     have b := hfit t c hc
     unfold phi
-    field_simp
+    conv_rhs => rw [← div_eq_mul_inv]
+    apply (eq_div_iff a).2
+    field_simp [a, b]
     ring
   · apply (((lim hu).sub hphi).mul d).changeFn
     filter_upwards [h.eventually_ne hs] with t a c hc
     have b := hfit t c hc
     unfold phi
-    field_simp
+    conv_rhs => rw [← div_eq_mul_inv]
+    apply (eq_div_iff a).2
+    field_simp [a, b]
     ring
 
 end UB
@@ -82,7 +89,7 @@ theorem normalized {q z : ι → F} {q₀ z₀ : F} (hq : Tendsto q l (𝓝 q₀
         prod (fun x => (1-c*x)⁻¹) (ys.map (u t))) from this _ xs rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ys hs
     have hz' := UB.lim (T := T) ((tendsto_const_nhds (x := (1:F))).sub hz)
     match ys with
@@ -146,7 +153,7 @@ theorem d_lim {q z c δ ε : ι → F} {q₀ z₀ c₀ δ₀ ε₀ : F} (hq : Te
     Tendsto (fun t => d (q t) (z t) (c t) (δ t) (ε t) m) l (𝓝 (d q₀ z₀ c₀ δ₀ ε₀ m)) := by
   have h := tendsto_const_nhds (f := l) (x := (1:F))
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     match m with
     | 0 => exact tendsto_const_nhds
     | 1 => exact (h.sub (hz.mul hc)).add hd

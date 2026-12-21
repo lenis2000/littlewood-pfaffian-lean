@@ -1,6 +1,9 @@
-import Littlewood.Coordinates
-import Littlewood.SpinOrder
+module
 
+public import Littlewood.Coordinates
+public import Littlewood.SpinOrder
+
+@[expose] public section
 /-! Order of each spin summand at the actual formal coordinates. -/
 namespace LW
 open MvPowerSeries
@@ -34,14 +37,14 @@ theorem formal_order_sharp (q s : k) (pre : List k) (n : ℕ) (ms : List ℕ) (i
       ι t = spin (e q) (pre.map e ++ List.replicate n (e s)) ms (idx.map (coord s)) ∧
       (↑((parts ms).map (· - (pre.map e).length)).sum : ℕ∞) ≤ t.order +
         ↑((idx.map (coord (F := F) s)).length.choose 2) by simpa only [List.length_map] using this
-  refine spin_order_sharp (e q) (e s) (pre.map e) n ms (idx.map (coord s)) ⟨C σ k q, rfl⟩ (hd.map (coord_inj s hs2)) ?_ ?_ ?_ ?_
+  refine spin_order_sharp (e q) (e s) (pre.map e) n ms (idx.map (coord s)) ⟨C (σ := σ) (R := k) q, rfl⟩ (hd.map (coord_inj s hs2)) ?_ ?_ ?_ ?_
     (phi_coord_order s idx hs2) diff (by simpa using hl) (by simpa using hm)
   · intro x hx
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hx
     exact coord_mem s i
   · intro c hc
     obtain ⟨a,he,_⟩ := col c hc
-    exact ⟨C σ k a, he⟩
+    exact ⟨C (σ := σ) (R := k) a, he⟩
   · intro c hc
     obtain ⟨a,rfl,ha⟩ := col c hc
     exact fits_coord a s idx ha
@@ -70,8 +73,8 @@ theorem formal_order (q s : k) (pre : List k) (n : ℕ) (ms : List ℕ) (idx : L
   refine ⟨t, ht, ?_⟩
   have h := sum_sub_loss (parts ms) pre.length
   rw [parts_length, hm] at h
-  refine (ENat.coe_le_coe.mpr h).trans ?_
-  rw [ENat.coe_add, ENat.coe_add, add_comm (↑(idx.length * pre.length) : ℕ∞), ← add_assoc]
+  refine (ENat.natCast_le_natCast.mpr h).trans ?_
+  rw [ENat.natCast_add, ENat.natCast_add, add_comm (↑(idx.length * pre.length) : ℕ∞), ← add_assoc]
   exact add_le_add ho le_rfl
 
 end LW

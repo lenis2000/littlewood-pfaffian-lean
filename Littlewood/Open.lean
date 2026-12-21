@@ -1,6 +1,9 @@
-import Littlewood.Geometric
-import Mathlib.Tactic.Linarith
+module
 
+public import Littlewood.Geometric
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 /-! Openness of the contracting domain, also for unbounded column parameters. -/
 namespace LW
 open Filter Topology
@@ -18,7 +21,7 @@ theorem phi_ne_square (c u : F) (hc : 1-c*u ≠ 0) (h : ‖phi c u‖ < 1) :
     apply (div_eq_iff hc).mpr
     rw [mul_sub, mul_one, ← mul_assoc, mul_comm u c, mul_assoc, e, mul_one]
   rw [eq] at h
-  have lt := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg u) h h.le
+  have lt := (mul_le_of_le_one_right (norm_nonneg u) h.le).trans_lt h
   rw [← norm_mul, e, norm_one] at lt
   exact lt_irrefl _ lt
 
@@ -35,11 +38,12 @@ theorem phi_nearby (c u v : F) (hc : 1-c*u ≠ 0) (hv : 1-u*v ≠ 0)
   have hab := norm_pos_iff.mp ((sub_pos.mpr hη).trans_le low)
   have den : 1 + phi u v * phi c u = ((1-c*v)*(1-u*u))/((1-u*v)*(1-c*u)) := by
     unfold phi
-    field_simp
+    rw [div_mul_div_comm, eq_div_iff (mul_ne_zero hv hc), add_mul,
+      div_mul_cancel₀ _ (mul_ne_zero hv hc)]
     ring
   have num : phi c u + phi u v = ((v-c)*(1-u*u))/((1-u*v)*(1-c*u)) := by
     unfold phi
-    field_simp
+    rw [add_comm, div_add_div _ _ hv hc]
     ring
   have pole : 1-c*v ≠ 0 := by
     intro e
@@ -90,7 +94,7 @@ theorem contractDomain_open (s : ℕ → F) : IsOpen (contractDomain s) := by
 
 theorem contractDomain_pi_open (s : ℕ → F) (ι : Type) [Finite ι] :
     IsOpen {u : ι → F | ∀ i, u i ∈ contractDomain s} := by
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact isOpen_iInter_of_finite (fun i => (contractDomain_open s).preimage (continuous_apply i))
 
 end LW

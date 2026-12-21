@@ -1,6 +1,9 @@
-import Littlewood.Spin
-import Mathlib.Data.List.Permutation
+module
 
+public import Littlewood.Spin
+public import Mathlib.Data.List.Permutation
+
+@[expose] public section
 /-! The literal permutation formula for the spin function. -/
 namespace LW
 variable {F : Type} [Field F]

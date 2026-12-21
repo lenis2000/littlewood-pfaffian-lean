@@ -1,7 +1,10 @@
-import Littlewood.Regularity
-import Littlewood.Order
-import Mathlib.RingTheory.Localization.FractionRing
+module
 
+public import Littlewood.Regularity
+public import Littlewood.Order
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 /-! A total-degree estimate on the summands of the spin expansion. -/
 namespace LW
 open MvPowerSeries
@@ -23,7 +26,7 @@ private theorem Bound.of_series {a : MvPowerSeries σ k} {x : F} {n l : ℕ}
 private theorem Bound.integral {x : F} {n l : ℕ} (hx : x ∈ (ι).range) (hn : n ≤ l) :
     Bound σ k x n l := by
   obtain ⟨a, ha⟩ := hx
-  exact Bound.of_series ha ((ENat.coe_le_coe.mpr hn).trans (le_add_of_nonneg_left (zero_le _)))
+  exact Bound.of_series ha ((ENat.natCast_le_natCast.mpr hn).trans (le_add_of_nonneg_left zero_le))
 
 private theorem Bound.mul {x y : F} {i j m n : ℕ} (hx : Bound σ k x i m) (hy : Bound σ k y j n) :
     Bound σ k (x*y) (i+j) (m+n) := by
@@ -31,7 +34,7 @@ private theorem Bound.mul {x y : F} {i j m n : ℕ} (hx : Bound σ k x i m) (hy 
   obtain ⟨c,d,hd,hf,hp⟩ := hy
   refine ⟨a*c, b*d, mul_ne_zero hb hd, ?_, ?_⟩
   · rw [map_mul, map_mul, he, hf, mul_mul_mul_comm]
-  · rw [order_mul, order_mul, ENat.coe_add, ENat.coe_add, add_add_add_comm,
+  · rw [order_mul, order_mul, ENat.natCast_add, ENat.natCast_add, add_add_add_comm,
       add_add_add_comm a.order]
     exact add_le_add ho hp
 
@@ -75,7 +78,7 @@ private theorem Bound.inv_one {x : F} {y : MvPowerSeries σ k}
   refine ⟨1,y,fun hz => hx (by rw [← he, hz, map_zero]), ?_, ?_⟩
   · rw [he, map_one, mul_inv_cancel₀ hx]
   · rw [ho, Nat.cast_zero, Nat.cast_one, add_zero]
-    exact le_add_of_nonneg_left (zero_le _)
+    exact le_add_of_nonneg_left zero_le
 
 private theorem kernel_order {q : F} {xs : List F}
     (hq : q ∈ (ι).range) (ha : ∀ x ∈ xs, x ∈ (ι).range)
@@ -137,7 +140,8 @@ private theorem var_order {q s u : F} (pre : List F) (n j : ℕ)
   · exact Bound.integral ((ι).range.mul_mem hi (intProd _ (List.take_subset _ _))) (Nat.sub_eq_zero_of_le hj').le
   · obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (le_of_not_ge hj')
     have ht : t ≤ n := by rw [List.length_append, List.length_replicate] at hj; omega
-    rw [List.take_append, List.take_replicate, min_eq_left ht, List.map_append,
+    rw [List.take_append, List.take_of_length_le (Nat.le_add_right _ _), Nat.add_sub_cancel_left,
+      List.take_replicate, min_eq_left ht, List.map_append,
       List.prod_append, ← mul_assoc]
     have hp := Bound.integral ((ι).range.mul_mem hi (intProd pre (by simp [cs])))
       (le_refl 0)
@@ -155,8 +159,7 @@ private theorem zip_order (w : ℕ → F → F) (js : List ℕ) (ys : List F) (p
   | nil =>
     have hys := List.length_eq_zero_iff.mp hl.symm
     subst ys
-    simp only [List.map_nil, List.zipWith_nil_left, List.prod_nil, List.sum_nil,
-      List.length_nil, zero_mul]
+    simp only [List.map_nil, List.zipWith_nil_left, List.prod_nil, List.sum_nil]
     exact Bound.integral (ι).range.one_mem le_rfl
   | cons j js ih =>
     cases ys with

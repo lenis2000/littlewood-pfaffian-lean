@@ -1,7 +1,10 @@
-import Littlewood.FreeCoordinates
-import Littlewood.Robbins
-import Littlewood.RobbinsKernel
+module
 
+public import Littlewood.FreeCoordinates
+public import Littlewood.Robbins
+public import Littlewood.RobbinsKernel
+
+@[expose] public section
 /-! Unbounded Robbins rows at the formal variables. -/
 namespace LW
 open MvPowerSeries
@@ -21,7 +24,7 @@ theorem SeriesLimit.mul {f : ℕ → F} {u : F} (h : SeriesLimit σ k f u)
   apply Finset.sum_congr rfl
   intro b hb
   have eq := congrArg Finsupp.degree (Finset.mem_antidiagonal.mp hb)
-  rw [Finsupp.degree_add] at eq
+  rw [map_add] at eq
   rw [he b.2 n (by omega)]
 
 namespace Robbins
@@ -30,8 +33,8 @@ def vars (idx : List σ) : List F := idx.map fun i => ι (X i)
 
 private theorem inv_normal (a : k) (ha : a ≠ 0) (idx : List σ) :
     ∃ b : MvPowerSeries σ k, ι b * normal (e a) (vars (k := k) idx) = 1 := by
-  let t := C σ k a ^ idx.length.choose 2 * (idx.map fun i => C σ k a - X i).prod
-  have h : constantCoeff σ k t ≠ 0 := by
+  let t := C (σ := σ) (R := k) a ^ idx.length.choose 2 * (idx.map fun i => C (σ := σ) (R := k) a - X i).prod
+  have h : constantCoeff (σ := σ) (R := k) t ≠ 0 := by
     simp only [t, map_mul, map_pow, constantCoeff_C, map_list_prod, List.map_map,
       Function.comp_def, map_sub, constantCoeff_X, sub_zero]
     apply mul_ne_zero (pow_ne_zero _ ha)
@@ -88,10 +91,10 @@ theorem rows_limit_w (a : k) (idx : List σ) (hd : idx.Nodup) (ha : a ≠ 0)
   have hy : ∀ t ∈ vars (F := F) (k := k) idx, e a-t ≠ 0 := by
     intro t ht
     obtain ⟨i,_,rfl⟩ := List.mem_map.mp ht
-    change ι (C σ k a) - ι (X i) ≠ 0
+    change ι (C (σ := σ) (R := k) a) - ι (X i) ≠ 0
     rw [← map_sub, map_ne_zero_iff _ (IsFractionRing.injective _ _)]
     intro bad
-    exact ha (by simpa using congrArg (constantCoeff σ k) bad)
+    exact ha (by simpa using congrArg (constantCoeff (σ := σ) (R := k)) bad)
   rw [U_eq_Uw _ _ h₁ h₂ hy] at h
   rw [show e (w a) = w (e a) by simp [w]]
   exact h

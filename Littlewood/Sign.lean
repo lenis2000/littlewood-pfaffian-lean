@@ -1,8 +1,11 @@
-import Littlewood.ExplicitWeights
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
+module
 
+public import Littlewood.ExplicitWeights
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 namespace LW
 
 private theorem poch_pos (q : ℝ) (hq : 0 < q) (hq1 : q < 1)
@@ -11,7 +14,7 @@ private theorem poch_pos (q : ℝ) (hq : 0 < q) (hq1 : q < 1)
   intro i _
   apply sub_pos.mpr
   rcases le_or_gt 0 a with h | h
-  · exact mul_lt_one_of_nonneg_of_lt_one_left h ha (pow_le_one₀ hq.le hq1.le)
+  · exact (mul_le_of_le_one_right h (pow_le_one₀ hq.le hq1.le)).trans_lt ha
   · exact (mul_neg_of_neg_of_pos h (pow_pos hq _)).trans zero_lt_one
 
 /-- Nonnegativity of all the column weights, with no sign assumption on z. -/
@@ -39,7 +42,7 @@ theorem H_nonneg_iff (q z s : ℝ) (hq : 0 < q) (hq1 : q < 1) (hs : -1 < s) (hs1
     nlinarith
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     match m with
     | 0 => simp
     | 1 =>
@@ -53,8 +56,8 @@ theorem H_nonneg_iff (q z s : ℝ) (hq : 0 < q) (hq1 : q < 1) (hs : -1 < s) (hs1
       have a : 0 ≤ 1+s*q^(n+1) := by
         have h := mul_le_mul_of_nonneg_right hs.le (pow_nonneg hq.le (n+1))
         linarith [pow_le_one₀ (n := n+1) hq.le hq1.le]
-      have b := mul_lt_one_of_nonneg_of_lt_one_left (sq_nonneg s) s2
-        (pow_le_one₀ (n := n) hq.le hq1.le)
+      have b := (mul_le_of_le_one_right (sq_nonneg s)
+        (pow_le_one₀ (n := n) hq.le hq1.le)).trans_lt s2
       exact add_nonneg (mul_nonneg (mul_nonneg (sub_nonneg.mpr hz) a) (ih _ (by omega)))
         (mul_nonneg (mul_nonneg hn (sub_nonneg.mpr b.le)) (ih _ (by omega)))
 

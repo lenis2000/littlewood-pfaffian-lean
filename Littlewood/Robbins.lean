@@ -1,7 +1,10 @@
-import Littlewood.Identities
-import Littlewood.Permutations
-import Littlewood.SpecialPf
+module
 
+public import Littlewood.Identities
+public import Littlewood.Permutations
+public import Littlewood.SpecialPf
+
+@[expose] public section
 /-!
 The bounded Robbins substitution. Variables in the permutation sum are
 listed in decreasing part order. The bottom row is read from right to
@@ -129,7 +132,7 @@ private theorem parts_info (ms : List ℕ) :
 private theorem oneVar_eq (a u : F) (k j : ℕ) (ha : a ≠ 0) (hu : 1 - -a⁻¹*u ≠ 0)
     (hj : j < k) :
     -a⁻¹ * oneVar (a^2) (List.replicate k (-a⁻¹)) j u = (a-y a u) * (y a u)^j := by
-  rw [oneVar, List.getElem?_replicate, if_pos hj, List.take_replicate, min_eq_left hj.le,
+  rw [oneVar, List.getElem?_replicate, ite_eq_left hj, List.take_replicate, min_eq_left hj.le,
       List.map_replicate, List.prod_replicate, ← mul_assoc]
   exact congrArg (· * (y a u)^j) (variable_factor a u ha hu)
 

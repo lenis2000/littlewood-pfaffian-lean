@@ -1,5 +1,8 @@
-import Littlewood.Robbins
+module
 
+public import Littlewood.Robbins
+
+@[expose] public section
 /-!
 Eliminate the auxiliary parameter a from the normalized Pfaffian.
 The factors depending on a cancel at each letter and at each pair.

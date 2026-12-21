@@ -1,5 +1,8 @@
-import Littlewood.AbsoluteColumns
+module
 
+public import Littlewood.AbsoluteColumns
+
+@[expose] public section
 /-! Stabilization of each summand and convergence of the absolute partial sums. -/
 namespace LW
 open Filter Topology

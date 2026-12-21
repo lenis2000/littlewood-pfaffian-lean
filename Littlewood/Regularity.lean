@@ -1,6 +1,9 @@
-import Littlewood.Moments
-import Littlewood.Permutations
+module
 
+public import Littlewood.Moments
+public import Littlewood.Permutations
+
+@[expose] public section
 /-! Integrality of every spin summand. The subring can in particular be the
 image of a multivariate formal series ring inside its fraction field. -/
 namespace LW
@@ -83,7 +86,7 @@ theorem sym_nice (hq : q ∈ A) (ws : List (F → F)) (hw : ∀ w ∈ ws, On A q
   induction ws with
   | nil =>
     refine ⟨_, Nice.card (fun n => if n = 0 then 1 else 0)
-      (fun n => by dsimp; split; exact A.one_mem; exact A.zero_mem), ?_⟩
+      (fun n => by split; exact A.one_mem; exact A.zero_mem), ?_⟩
     intro ys hd _
     rw [List.toFinset_card_of_nodup hd]
     cases ys <;> simp [sym, Littlewood.unitS]

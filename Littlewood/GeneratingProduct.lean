@@ -1,5 +1,8 @@
-import Littlewood.Generating
+module
 
+public import Littlewood.Generating
+
+@[expose] public section
 /-!
 Coefficientwise meaning of the q-products in eq:Hexplicit. A finite
 product through exponent n−1 gives all coefficients of q-degree below n,
@@ -11,10 +14,10 @@ noncomputable section
 variable {R : Type} [CommRing R]
 
 /-- The product (t X;q)ₙ. -/
-def finite (q t : R) (n : ℕ) : R⟦X⟧ := ∏ i ∈ Finset.range n, (1-C R (t*q^i)*X)
+def finite (q t : R) (n : ℕ) : R⟦X⟧ := ∏ i ∈ Finset.range n, (1-C (t*q^i)*X)
 
 theorem finite_succ (q t : R) (n : ℕ) :
-    finite q t (n+1) = finite q t n * (1-C R (t*q^n)*X) := Finset.prod_range_succ _ _
+    finite q t (n+1) = finite q t n * (1-C (t*q^n)*X) := Finset.prod_range_succ _ _
 
 theorem finite_unit (q t : R) (n : ℕ) : IsUnit (finite q t n) := by
   induction n with
@@ -23,7 +26,7 @@ theorem finite_unit (q t : R) (n : ℕ) : IsUnit (finite q t n) := by
     rw [finite_succ]
     refine ih.mul ?_
     apply (MvPowerSeries.isUnit_iff_constantCoeff (σ := Unit) (R := R)).mpr
-    change IsUnit (constantCoeff R (1-C R (t*q^n)*X))
+    change IsUnit (constantCoeff (1-C (t*q^n)*X))
     simp
 
 theorem E_iterate (q s t : R) (hq : ∀ m, IsUnit (qPoch q q m)) (n : ℕ) :
@@ -31,13 +34,13 @@ theorem E_iterate (q s t : R) (hq : ∀ m, IsUnit (qPoch q q m)) (n : ℕ) :
   induction n with
   | zero => simp [finite]
   | succ n ih =>
-    have he : 1-C R (-s*t*q^n)*X = 1+C R (s*(t*q^n))*X := by
+    have he : 1-C (-s*t*q^n)*X = 1+C (s*(t*q^n))*X := by
       rw [neg_mul, neg_mul, map_neg, neg_mul, sub_neg_eq_add, mul_assoc]
     rw [finite_succ, finite_succ, he, mul_right_comm, ih, mul_right_comm,
       mul_assoc, E_functional _ _ _ hq, pow_succ, mul_assoc t, mul_assoc (finite _ _ _)]
 
 private theorem tail_dvd (q s t : R) (n : ℕ) :
-    C R (q^n) ∣ E q s (t*q^n) - 1 := by
+    C (q^n) ∣ E q s (t*q^n) - 1 := by
   refine ⟨mk (fun m => if m = 0 then 0 else ecoeff q s m*t^m*(q^n)^(m-1)), ?_⟩
   apply PowerSeries.ext
   intro m
@@ -45,7 +48,7 @@ private theorem tail_dvd (q s t : R) (n : ℕ) :
   cases m with
   | zero => simp [ecoeff, qPoch, Ring.inverse_one]
   | succ m =>
-    simp only [Nat.succ_ne_zero, if_false, sub_zero, Nat.add_sub_cancel, mul_pow,
+    simp only [Nat.succ_ne_zero, ite_false, sub_zero, Nat.add_sub_cancel, mul_pow,
       pow_succ (q^n)]
     ring
 
@@ -65,7 +68,7 @@ theorem Hproduct_exact (q z s : R) (hq : ∀ m, IsUnit (qPoch q q m)) (n : ℕ) 
     mul_left_comm (finite q 1 n * finite q (-z) n), Ring.mul_inverse_cancel _ hu, mul_one]
 
 theorem Hproduct_dvd (q z s : R) (hq : ∀ m, IsUnit (qPoch q q m)) (n : ℕ) :
-    C R (q^n) ∣ hSeries q z s - Hproduct q z s n := by
+    C (q^n) ∣ hSeries q z s - Hproduct q z s n := by
   rw [Hproduct_exact q z s hq n]
   have he (a x y : R⟦X⟧) : a*(x*y)-a = a*((x-1)*y+(y-1)) := by ring
   rw [he]
@@ -74,10 +77,10 @@ theorem Hproduct_dvd (q z s : R) (hq : ∀ m, IsUnit (qPoch q q m)) (n : ℕ) :
 
 /-- The finite product computes every generating function coefficient modulo qⁿ. -/
 theorem Hproduct_mod (q z s : R) (hq : ∀ m, IsUnit (qPoch q q m)) (n m : ℕ) :
-    q^n ∣ hcoeff q z s m - coeff R m (Hproduct q z s n) := by
+    q^n ∣ hcoeff q z s m - coeff m (Hproduct q z s n) := by
   obtain ⟨r,hr⟩ := Hproduct_dvd q z s hq n
-  refine ⟨coeff R m r, ?_⟩
-  have h := congrArg (coeff R m) hr
+  refine ⟨coeff m r, ?_⟩
+  have h := congrArg (coeff m) hr
   rwa [map_sub, hSeries, coeff_mk, coeff_C_mul] at h
 
 theorem qPoch_X_unit (m : ℕ) : IsUnit (qPoch (X : R⟦X⟧) X m) := by
@@ -87,14 +90,14 @@ theorem qPoch_X_unit (m : ℕ) : IsUnit (qPoch (X : R⟦X⟧) X m) := by
     rw [qPoch_succ]
     refine ih.mul ?_
     apply (MvPowerSeries.isUnit_iff_constantCoeff (σ := Unit) (R := R)).mpr
-    change IsUnit (constantCoeff R (1-X*X^m))
+    change IsUnit (constantCoeff (1-X*X^m))
     simp
 
 /-- Taking the coefficient ring itself to be a formal series ring in q
 gives the infinite-product identity coefficient by coefficient. -/
 theorem Hexplicit (z s : R⟦X⟧) (m j n : ℕ) (hj : j < n) :
-    coeff R j (hcoeff X z s m) =
-      coeff R j (coeff R⟦X⟧ m (Hproduct X z s n)) := by
+    coeff j (hcoeff X z s m) =
+      coeff j (coeff m (Hproduct X z s n)) := by
   have h := X_pow_dvd_iff.mp (Hproduct_mod X z s qPoch_X_unit n m) j hj
   rwa [map_sub, sub_eq_zero] at h
 
@@ -115,7 +118,7 @@ theorem map_hcoeff (f : R →+* F) (q z s : R) (hq : ∀ m, IsUnit (qPoch q q m)
 /-- The doubly formal product, using the first stable cutoff for each
 q-coefficient. Hexplicit proves independence of all later cutoffs. -/
 def infiniteProduct (z s : R⟦X⟧) : PowerSeries (PowerSeries R) :=
-  mk fun m => mk fun j => coeff R j (coeff R⟦X⟧ m (Hproduct X z s (j+1)))
+  mk fun m => mk fun j => coeff j (coeff m (Hproduct X z s (j+1)))
 
 theorem Hproduct_limit (z s : R⟦X⟧) : infiniteProduct z s = hSeries X z s := by
   apply PowerSeries.ext

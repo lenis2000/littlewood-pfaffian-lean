@@ -1,6 +1,9 @@
-import Mathlib.RingTheory.MvPowerSeries.Order
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+module
 
+public import Mathlib.RingTheory.MvPowerSeries.Order
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+
+@[expose] public section
 /-! Additivity of total order over a field, even for infinite variable sets. -/
 namespace LW
 open MvPowerSeries
@@ -11,8 +14,8 @@ theorem initial_ne_zero {a : MvPowerSeries σ k} {n : ℕ} (h : a.order = n) :
   obtain ⟨d, hd, hdeg⟩ := (order_eq_nat.mp h).1
   intro hz
   apply hd
-  have he := congrArg (coeff k d) hz
-  rwa [coeff_homogeneousComponent, if_pos hdeg, map_zero] at he
+  have he := congrArg (coeff d) hz
+  rwa [coeff_homogeneousComponent, ite_eq_left hdeg, map_zero] at he
 
 theorem initial_mul {a b : MvPowerSeries σ k} {m n : ℕ}
     (ha : a.order = m) (hb : b.order = n) :
@@ -22,28 +25,28 @@ theorem initial_mul {a b : MvPowerSeries σ k} {m n : ℕ}
   intro d
   rw [coeff_homogeneousComponent, coeff_mul, coeff_mul]
   by_cases h : d.degree = m+n
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply Finset.sum_congr rfl
     intro p hp
     have hp' := congrArg Finsupp.degree (Finset.mem_antidiagonal.mp hp)
-    rw [Finsupp.degree_add, h] at hp'
+    rw [map_add, h] at hp'
     rw [coeff_homogeneousComponent, coeff_homogeneousComponent]
     by_cases hm : p.1.degree = m
-    · rw [if_pos hm, if_pos (show p.2.degree = n by omega)]
-    · rw [if_neg hm, zero_mul]
+    · rw [ite_eq_left hm, ite_eq_left (show p.2.degree = n by omega)]
+    · rw [ite_eq_right hm, zero_mul]
       rcases lt_or_gt_of_ne hm with lt | gt
       · rw [(order_eq_nat.mp ha).2 _ lt, zero_mul]
       · rw [(order_eq_nat.mp hb).2 p.2 (by omega), mul_zero]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     symm
     apply Finset.sum_eq_zero
     intro p hp
     have hp' := congrArg Finsupp.degree (Finset.mem_antidiagonal.mp hp)
-    rw [Finsupp.degree_add] at hp'
+    rw [map_add] at hp'
     rw [coeff_homogeneousComponent, coeff_homogeneousComponent]
     by_cases hm : p.1.degree = m
-    · rw [if_neg (show p.2.degree ≠ n by omega), mul_zero]
-    · rw [if_neg hm, zero_mul]
+    · rw [ite_eq_right (show p.2.degree ≠ n by omega), mul_zero]
+    · rw [ite_eq_right hm, zero_mul]
 
 theorem order_mul (a b : MvPowerSeries σ k) : (a*b).order = a.order + b.order := by
   by_cases ha : a = 0

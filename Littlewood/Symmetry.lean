@@ -1,5 +1,8 @@
-import Littlewood.Shuffle
+module
 
+public import Littlewood.Shuffle
+
+@[expose] public section
 namespace Littlewood
 
 variable {X R : Type} [Scalar R]

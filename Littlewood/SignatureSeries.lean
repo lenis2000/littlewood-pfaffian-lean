@@ -1,6 +1,9 @@
-import Littlewood.HoloSums
-import Littlewood.InfiniteSum
+module
 
+public import Littlewood.HoloSums
+public import Littlewood.InfiniteSum
+
+@[expose] public section
 /-! Unconditional summation over the actual decreasing signatures.
 The choice of a large enough cutoff is immaterial, also on diagonals. -/
 noncomputable section

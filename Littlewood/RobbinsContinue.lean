@@ -1,6 +1,9 @@
-import Littlewood.RobbinsKernel
-import Mathlib.Order.Filter.Cofinite
+module
 
+public import Littlewood.RobbinsKernel
+public import Mathlib.Order.Filter.Cofinite
+
+@[expose] public section
 /-!
 Rational continuation by a cofinite set of parameters.
 A function regular at v is represented by two polynomials with a
@@ -72,7 +75,7 @@ end RatAt
 
 private theorem ev_ne {p : F[X]} (h : p ≠ 0) : ∀ᶠ z in cofinite, p.eval z ≠ 0 := by
   rw [eventually_cofinite]
-  exact (finite_setOf_isRoot h).subset fun z hz => not_not.mp hz
+  exact (finite_setOfPred_isRoot h).subset fun z hz => not_not.mp hz
 
 theorem w_cofinite : Tendsto (w : F → F) cofinite cofinite := by
   apply le_cofinite_iff_eventually_ne.mpr

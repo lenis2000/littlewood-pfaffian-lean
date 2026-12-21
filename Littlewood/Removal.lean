@@ -1,6 +1,9 @@
-import Littlewood.HoloBounds
-import Littlewood.Spec
+module
 
+public import Littlewood.HoloBounds
+public import Littlewood.Spec
+
+@[expose] public section
 /-! Identification with the displayed Pfaffian and uniqueness at its apparent poles. -/
 noncomputable section
 namespace LW.Holo
@@ -98,7 +101,7 @@ structure Removable (P : Params E N) (U : Set (Point E N)) (g : Point E N → �
 theorem Removable.unique {g g' : Point E N → ℂ} (a : Removable P U g)
     (b : Removable P U g') : Set.EqOn g g' U := by
   intro t ht
-  letI := a.dense t ht
+  let := a.dense t ht
   exact tendsto_nhds_unique (a.limit t ht) (b.limit t ht)
 
 theorem removable (h : Good P U) (hq : StationaryQ P) {g : Point E N → ℂ}

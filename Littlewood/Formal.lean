@@ -1,9 +1,12 @@
-import Littlewood.Cleared
-import Littlewood.Coordinates
-import Littlewood.Regularity
-import Littlewood.SeriesLimit
-import Littlewood.Uniform
+module
 
+public import Littlewood.Cleared
+public import Littlewood.Coordinates
+public import Littlewood.Regularity
+public import Littlewood.SeriesLimit
+public import Littlewood.Uniform
+
+@[expose] public section
 /-! The two formal Littlewood identities. The coefficient field k may be
 the rational function field of the paper. The list idx gives the independent
 series variables. Its length is N. The finite prefix has length 1 + cs.length.
@@ -33,13 +36,13 @@ private theorem column_mem (q z l δ ε s : k) (cs : List k) (n : ℕ) (c : Colu
     (∃ a ∈ l :: s :: cs, e a = c.1) ∧ (∀ m, c.2 m ∈ (ι).range) := by
   rcases List.mem_cons.mp hc with rfl|h
   · refine ⟨⟨l, List.mem_cons_self, rfl⟩, fun m => ?_⟩
-    refine ⟨C σ k (d q z l δ ε m / poch q q m), ?_⟩
+    refine ⟨C (σ := σ) (R := k) (d q z l δ ε m / poch q q m), ?_⟩
     change e _ = d _ _ _ _ _ _ / poch _ _ _
     rw [map_div₀, map_d, map_poch]
   · obtain ⟨a,ha,rfl⟩ := List.mem_map.mp h
     obtain ⟨b,hb,rfl⟩ := tail_mem cs s n ha
     refine ⟨⟨b, List.mem_cons_of_mem l hb, rfl⟩, fun m => ?_⟩
-    exact ⟨C σ k (H q z b m), map_H e _ _ _ _⟩
+    exact ⟨C (σ := σ) (R := k) (H q z b m), map_H e _ _ _ _⟩
 
 variable [IsFractionRing (MvPowerSeries σ k) F]
 
@@ -55,14 +58,14 @@ theorem formal_cutoff_mem (q z l δ ε s : k) (cs : List k) (idx : List σ) (hd 
     rcases List.mem_cons.mp h with rfl|h
     · simpa [sq] using hs2
     · exact fit _ (List.mem_cons_of_mem _ h)
-  refine spinSum_mem (A := (ι).range) (q := e q) ⟨C σ k q, rfl⟩ (hd.map (coord_inj s hs2)) ?_ _ ?_ ?_ ?_
+  refine spinSum_mem (A := (ι).range) (q := e q) ⟨C (σ := σ) (R := k) q, rfl⟩ (hd.map (coord_inj s hs2)) ?_ _ ?_ ?_ ?_
     (fun c hc => (cm _ hc).2)
   · intro x hx
     obtain ⟨i,_,rfl⟩ := List.mem_map.mp hx
     exact coord_mem s i
   · intro c hc
     obtain ⟨a,_,eq⟩ := (cm _ hc).1
-    exact ⟨C σ k a, eq⟩
+    exact ⟨C (σ := σ) (R := k) a, eq⟩
   · intro c hc
     obtain ⟨a,ha,eq⟩ := (cm _ hc).1
     rw [← eq]

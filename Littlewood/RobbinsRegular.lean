@@ -1,6 +1,9 @@
-import Littlewood.RobbinsRows
-import Littlewood.RowLimit
+module
 
+public import Littlewood.RobbinsRows
+public import Littlewood.RowLimit
+
+@[expose] public section
 /-!
 Each finite sum is polynomial in w. Interpolation over the coefficient
 field transports formal regularity of the spin specialization to all w.
@@ -52,12 +55,12 @@ theorem rows_polynomial (k : ℕ) (ys : List F) :
     have hm : PolyFn (fun t => rowTerm t ys m) := by
       unfold rowTerm
       by_cases h : ∀ i ∈ m, i ≤ 1
-      · simp only [if_pos h, Rstar]
+      · simp only [ite_eq_left h, Rstar]
         generalize ys.permutations = zs
         induction zs with
         | nil => exact poly_const _
         | cons z zs hz => exact poly_add (poly_mul (poly_pairs z) (poly_const _)) hz
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
         exact poly_const _
     exact poly_add hm ih
 
@@ -70,7 +73,7 @@ All divisions are by nonzero differences from the coefficient field. -/
 private theorem eval_mem [Infinite k] (v : k) (p : F[X])
     (h : ∀ᶠ a : k in cofinite, p.eval (e (w a)) ∈ (ι).range) :
     p.eval (e v) ∈ (ι).range := by
-  have hc (x : k) : e x ∈ (ι).range := ⟨MvPowerSeries.C σ k x,rfl⟩
+  have hc (x : k) : e x ∈ (ι).range := ⟨MvPowerSeries.C (σ := σ) (R := k) x,rfl⟩
   suffices ∀ n, ∀ q : F[X], q.natDegree ≤ n →
       (∀ᶠ a : k in cofinite, q.eval (e (w a)) ∈ (ι).range) →
       q.eval (e v) ∈ (ι).range from this _ p le_rfl h
@@ -88,7 +91,7 @@ private theorem eval_mem [Infinite k] (v : k) (p : F[X])
     let b := w a
     let r := q /ₘ (X-C (e b))
     have eq (t : k) : q.eval (e t) = q.eval (e b) + e (t-b)*r.eval (e t) := by
-      have hm := congrArg (eval (e t)) (modByMonic_add_div q (monic_X_sub_C (e b)))
+      have hm := congrArg (eval (e t)) (modByMonic_add_div q (X - C (e b)))
       rw [modByMonic_X_sub_C_eq_C_eval, eval_add, eval_C, eval_mul, eval_sub, eval_X,
           eval_C, ← map_sub] at hm
       exact hm.symm

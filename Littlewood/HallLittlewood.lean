@@ -1,6 +1,9 @@
-import Littlewood.Signature
-import Littlewood.SeriesSpecial
+module
 
+public import Littlewood.Signature
+public import Littlewood.SeriesSpecial
+
+@[expose] public section
 /-!
 Zero-spin specialization, using the Hall–Littlewood permutation
 normalization and the finite q-binomial definition of Rogers–Szegő.
@@ -32,7 +35,7 @@ def hallP (q : F) (ms : List ℕ) (xs : List F) : F :=
 
 private theorem var_zero_spin (q x : F) (k j : ℕ) (hj : j < k) :
     oneVar q (List.replicate k 0) j x = (1-q)*x^j := by
-  simp [oneVar, List.getElem?_replicate, hj, List.take_replicate, min_eq_left hj.le, phi]
+  simp [oneVar, hj, List.take_replicate, min_eq_left hj.le, phi]
 
 private theorem factors_zero_spin (q : F) (k : ℕ) (js : List ℕ) (xs : List F)
     (hl : js.length = xs.length) (hb : Under k js) :

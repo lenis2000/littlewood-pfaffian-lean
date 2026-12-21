@@ -1,13 +1,16 @@
-import Littlewood.Bridge
-import Littlewood.Symmetry
-import Littlewood.LocalShuffle
+module
 
+public import Littlewood.Bridge
+public import Littlewood.Symmetry
+public import Littlewood.LocalShuffle
+
+@[expose] public section
 /-! The shuffle group of normalized symmetric series over a commutative ring. -/
 namespace LW
 open Littlewood (Series sh unitS twist shift Agree)
 variable {X R : Type} [CommRing R]
 
-private theorem unit_perm {xs ys : List X} (h : xs.Perm ys) :
+theorem unit_perm {xs ys : List X} (h : xs.Perm ys) :
     (unitS xs : R) = unitS ys := by
   have hl := h.length_eq
   cases xs <;> cases ys <;> simp_all [unitS]
@@ -28,7 +31,7 @@ private theorem leading (K : X → X → R) (f g h : Series X R)
       (by simp [twist, Littlewood.prod, hn])
       (fun ys hy => ha (x :: ys) (Nat.succ_lt_succ hy))
 
-private def approxInv (K : X → X → R) (f : Series X R) : ℕ → Series X R
+def approxInv (K : X → X → R) (f : Series X R) : ℕ → Series X R
   | 0 => unitS
   | n+1 => fun xs => unitS xs + (approxInv K f n xs - sh K (approxInv K f n) f xs)
 
@@ -66,7 +69,7 @@ theorem shInv_mul (K : X → X → R) (f : Series X R) (hf : f [] = 1) :
     | base => rfl
     | succ n le ih =>
       simp only [approxInv, approx_solves K f hf n ys le, add_sub_cancel, ih]
-  rw [(same.sh (Agree.refl xs f) K).atList, approx_solves K f hf _ _ le_rfl]
+  rw [(same.sh (Agree.refl xs f) K).atList, approx_solves K f hf _ _ (Nat.le_refl _)]
 
 theorem mul_shInv (K : X → X → R) (f : Series X R) (hf : f [] = 1) :
     sh K f (shInv K f) = unitS := by
