@@ -8,7 +8,7 @@ This project proves the formal and bounded identities for every alphabet size an
 
 [Solution.lean](Solution.lean) proves the same statements from the corresponding `LW.Generic` theorems. [Interface.lean](Littlewood/Interface.lean) reproduces the definitions in the Challenge so the proof never imports the Challenge. [comparator.json](comparator.json) selects the four theorems. All other results in the index are checked by the library build and axiom audit.
 
-The human authors and maintainers in [formalization.yaml](formalization.yaml) need confirmation before submission. The comments marked `OPEN` also flag bibliographic and review details.
+[formalization.yaml](formalization.yaml) records the source, authorship and review history. Leonid Petrov is responsible for the formalization. OpenAI Codex wrote the Lean code and performed the reported review.
 
 ## Verification
 

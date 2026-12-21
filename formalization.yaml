@@ -14,11 +14,8 @@ project:
     with a product of two Pfaffians in each term. The project also proves
     specializations and analytic versions with absolute local uniform
     convergence under a strict contraction condition on the tail.
-  # OPEN before submission. Confirm the human formalization authors and
-  # responsible maintainers separately. Git authorship alone cannot establish either role.
-  # OPEN. ORCID is optional and omitted pending a decision by the people named.
-  authors: ["OPEN — confirm formalization authors"]
-  responsible_maintainers: ["OPEN — confirm responsible maintainers"]
+  authors: ["Leonid Petrov"]
+  responsible_maintainers: ["Leonid Petrov"]
   license: Apache-2.0
 
 classification:
@@ -29,9 +26,7 @@ sources:
   - title: A Pfaffian Littlewood identity for inhomogeneous spin Hall--Littlewood functions
     type: paper
     relationship: formalizes
-    # OPEN. The source byline reads "LP". Confirm the full bibliographic
-    # name and add a stable publication identifier or URL when available.
-    authors: ["LP"]
+    authors: ["Leonid Petrov"]
     location: "Manuscript labels thm:four, cor:uniform, thm:bounded and cor:bounded-uniform"
     note: >-
       The README gives the manuscript fingerprint and a cross-reference
@@ -68,8 +63,6 @@ automation:
       tool_setup: >-
         Codex agents ported the development to Lean 4.37.1 and Mathlib
         v4.37.1 and prepared the standalone Challenge and matching Solution.
-  # OPEN. Confirm this account of the workflow and disclose any further
-  # material tools, model roles or human contributions before submission.
   notes: >-
     An AI agent wrote the formalization. The agents divided the work by
     mathematical topic, checked dependencies and compared the formal
@@ -85,7 +78,6 @@ fidelity:
     including the multiplicity of zero.
 
 review:
-  # OPEN. Confirm any additional human or independent review and its scope.
   status: agent-reviewed
   reviewers: ["OpenAI Codex (GPT-6)"]
   notes: >-
