@@ -1,0 +1,7 @@
+.lake/
+.lean/
+*.olean
+*.ilean
+.DS_Store
+__pycache__/
+Littlewood-source.zip
