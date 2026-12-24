@@ -72,4 +72,4 @@ The following remarks of the manuscript compare its results with the literature.
 - `rem:bounded-det`
 - `rem:bounded-even`
 
-Reference manuscript SHA-256 `f2fd87c943d9ec7c0c7765dd1ce1e43e75c6774e545e157d50912189f6785bcb`.
+Reference manuscript SHA-256 `5eccb13cb282cc3a0c5273dccd7ae0a40ee45bed2f5cf1883abcedd7875ca6cf`.

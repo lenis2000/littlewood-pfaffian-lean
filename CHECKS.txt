@@ -57,5 +57,5 @@ info: ././././Littlewood.lean:91:0: 'LW.Holo.arbitrary_columns' depends on axiom
 info: ././././Littlewood.lean:92:0: 'LW.Holo.Removable.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully.
 Index checked for 21 labeled results and 70 Lean declarations
-Manuscript labels match, 4 remarks not formalized. SHA-256 f2fd87c943d9ec7c0c7765dd1ce1e43e75c6774e545e157d50912189f6785bcb
+Manuscript labels match, 4 remarks not formalized. SHA-256 5eccb13cb282cc3a0c5273dccd7ae0a40ee45bed2f5cf1883abcedd7875ca6cf
 300 finite identities, 70 node reductions on both sides
