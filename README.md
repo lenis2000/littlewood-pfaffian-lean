@@ -1,6 +1,8 @@
 # A Pfaffian Littlewood identity in Lean 4
 
-This project proves the formal and bounded identities for every alphabet size and proves both results of the analytic appendix. The [result index](#result-index) matches each labeled theorem, corollary, proposition, lemma and mathematical remark in the manuscript to Lean declarations. The entries use the manuscript's stable source labels.
+This project proves the formal and bounded identities for every alphabet size and proves both results of the analytic section. The [result index](#result-index) matches each labeled theorem, corollary, proposition, lemma and mathematical remark in the manuscript to Lean declarations, except the four remarks listed under [Scope](#scope). The entries use the manuscript's stable source labels.
+
+Leonid Petrov is responsible for the formalization. OpenAI Codex wrote the Lean code.
 
 ## Verification
 
@@ -49,7 +51,7 @@ The first input of each main declaration is the alphabet size. In the formal ide
 
 **Formal sums.** [SignatureIdentity.lean](Littlewood/SignatureIdentity.lean) identifies the Pfaffian with a sum over decreasing signatures. Each signature has one spin series and one scalar weight compatible with every cutoff containing it. [InfiniteSum.lean](Littlewood/InfiniteSum.lean) proves that each coefficient is a finite sum for arbitrary scalar weights. The sharper bound in `LW.formal_order_sharp` covers the empty prefix. [SeriesLimit.lean](Littlewood/SeriesLimit.lean) expresses convergence by exact stabilization of coefficients. [FreeCoordinates.lean](Littlewood/FreeCoordinates.lean) handles both s = 0 and qs² = 1.
 
-**Interpolation.** The Lean proof first interpolates the finite one-column identity in [FiniteSplit.lean](Littlewood/FiniteSplit.lean), then takes the formal limit by cancelling a common denominator. The manuscript interpolates the infinite defect. [DefectRing.lean](Littlewood/DefectRing.lean) proves the degree bounds on the two sides over the power series ring and deduces the joint defect bound from the identity already established. [Defect.lean](Littlewood/Defect.lean) proves the reduction at a distinguished letter, placed first in the list. The formal reduction uses the unit hypotheses for the shifted boundary and for its denominator.
+**Interpolation.** [FiniteSplit.lean](Littlewood/FiniteSplit.lean) proves the one-column identity by the interpolation in the manuscript's second proof. For the formal limit, [UniformTail.lean](Littlewood/UniformTail.lean) proves the bounded identity with a uniform right boundary directly. [Cleared.lean](Littlewood/Cleared.lean) clears a common denominator and [SeriesLimit.lean](Littlewood/SeriesLimit.lean) cancels it coefficientwise. For the analytic identities, [Contraction.lean](Littlewood/Contraction.lean) uses the forward remainder in shuffle form to identify the limit at regular points. The manuscript's first proof interpolates the infinite defect, and the argument which derives the theorem from its two lemmas is not formalized. [DefectRing.lean](Littlewood/DefectRing.lean) proves the degree bounds on the two sides over the power series ring and deduces the joint defect bound from the identity already established. [Defect.lean](Littlewood/Defect.lean) proves the reduction at a distinguished letter, placed first in the list. The formal reduction uses the unit hypotheses for the shifted boundary and for its denominator.
 
 **Specializations.** [GenericSpecial.lean](Littlewood/GenericSpecial.lean) gives versions with independent parameters. In the Fischer–Gangl specialization the variable named `.q` represents a, and the spin base is a². The variable `.delta` represents γ or θ according to the specialization. [GeneratingProduct.lean](Littlewood/GeneratingProduct.lean) interprets the infinite q-products coefficientwise. The first n factors give every coefficient of q-degree below n. [Rogers.lean](Littlewood/Rogers.lean) checks the affine change of parameters and the ultraspherical Fourier formula. [HallLittlewood.lean](Littlewood/HallLittlewood.lean) recovers the zero-spin permutation normalization and Warnaar's product. [Sign.lean](Littlewood/Sign.lean) proves the real nonnegativity criterion. The odd Pfaffian has its border first.
 
@@ -63,4 +65,11 @@ The first input of each main declaration is the alphabet size. In the formal ide
 
 The comparison between the manuscript and the Lean statements is a mathematical reading of both texts. The optional label check detects missing entries or a changed manuscript. Lean checks the definitions and proofs in this project. Bibliographic attributions, priority, and the contents of external papers are outside the formalization.
 
-Reference manuscript SHA-256 `dfb88ff6d6eb409e34c6f01c92ad482182a45eeefc6911010d1d97b9059b83d8`.
+The following remarks of the manuscript compare its results with the literature. They are not formalized.
+
+- `rem:gav`
+- `rem:bounded-HL`
+- `rem:bounded-det`
+- `rem:bounded-even`
+
+Reference manuscript SHA-256 `f2fd87c943d9ec7c0c7765dd1ce1e43e75c6774e545e157d50912189f6785bcb`.

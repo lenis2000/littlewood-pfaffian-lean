@@ -50,6 +50,9 @@ import sys
 readme = Path('README.md').read_text(encoding='utf-8')
 rows = re.findall(r'^\| `([^`]+:[^`]+)` \| (.*) \|$', readme, re.M)
 labels = {label for label, _ in rows}
+omitted = set(re.findall(r'^- `(rem:[^`]+)`$', readme, re.M))
+if labels & omitted:
+    raise SystemExit('A label is both indexed and listed as not formalized')
 if not rows or len(rows) != len(labels):
     raise SystemExit('Missing or duplicate index entries')
 names = set()
@@ -76,10 +79,11 @@ if len(sys.argv) > 1:
         if not match:
             raise SystemExit('Unlabeled ' + env)
         found.add(match.group(1))
-    if labels != found or len(statements) != len(found):
-        raise SystemExit(f'Check the manuscript labels. Missing {found-labels}, extra {labels-found}')
+    listed = labels | omitted
+    if listed != found or len(statements) != len(found):
+        raise SystemExit(f'Check the manuscript labels. Missing {found-listed}, extra {listed-found}')
     if digest not in readme:
         raise SystemExit('The source differs from the reference manuscript')
-    print(f'Manuscript labels match. SHA-256 {digest}')
+    print(f'Manuscript labels match, {len(omitted)} remarks not formalized. SHA-256 {digest}')
 PY
 python3 -E finite_split.py
