@@ -107,6 +107,7 @@ the support gives the same answer, independently of the exhaustion. -/
 def SignatureSum (N : ℕ) (P : List ℕ → MvPowerSeries σ k) (w : List ℕ → k)
     (g : MvPowerSeries σ k) : Prop :=
   ∀ d : σ →₀ ℕ, ∃ S : Finset (List ℕ),
+    (∀ js ∈ S, IsSignature N js) ∧
     (∀ js, IsSignature N js → js ∉ S → w js * coeff k d (P js) = 0) ∧
     ∀ T : Finset (List ℕ), S ⊆ T → (∀ js ∈ T, IsSignature N js) →
       coeff k d g = ∑ js ∈ T, w js * coeff k d (P js)
@@ -133,7 +134,7 @@ theorem signature_sum (N p : ℕ) (P : List ℕ → MvPowerSeries σ k) (w : Lis
     omega
   have hg : SignatureSum N P w g := by
     intro d
-    refine ⟨S d, hz d, ?_⟩
+    refine ⟨S d, fun js hj => ((mem_signatureSet _ _ _).mp hj).1, hz d, ?_⟩
     intro T ht hT
     exact Finset.sum_subset ht (fun js hj hn => hz d js (hT js hj) hn)
   refine ⟨g,hg,?_⟩

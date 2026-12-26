@@ -2,7 +2,7 @@
 
 This project proves the formal and bounded identities for every alphabet size and proves both results of the analytic section. The [result index](#result-index) matches each labeled theorem, corollary, proposition, lemma and mathematical remark in the manuscript to Lean declarations, except the four remarks listed under [Scope](#scope). The entries use the manuscript's stable source labels.
 
-Leonid Petrov is responsible for the formalization. OpenAI Codex wrote the Lean code.
+Leonid Petrov is responsible for the formalization. AI models of Anthropic and OpenAI wrote and checked the Lean code.
 
 ## Verification
 
@@ -40,7 +40,7 @@ Open [Spec.lean](Littlewood/Spec.lean) for the explicit permutation sums and bot
 | `lem:shuffle` | `LW.ShuffleGroup`, `LW.shInv_mul`, `LW.mul_shInv`, `Littlewood.sh_assoc`, `Littlewood.twist_sh`, `LW.sharp_sh`, `LW.sharp_sharp` |
 | `thm:bounded` | `LW.Generic.bounded_expanded`, `LW.spin_bounded` |
 | `cor:bounded-uniform` | `LW.Generic.bounded_uniform_expanded`, `LW.Generic.bounded_symmetry` |
-| `rem:bounded-robbins` | `LW.Generic.robbins_expanded`, `LW.Generic.robbins_neg_one_expanded`, `LW.Generic.robbins_unbounded`, `LW.Generic.robbins_unbounded_neg_one` |
+| `rem:bounded-robbins` | `LW.Robbins.cross_eq`, `LW.Robbins.weighted_spin`, `LW.Robbins.V_eq`, `LW.Robbins.U_eq_Uw`, `LW.Generic.robbins_expanded`, `LW.Generic.robbins_neg_one_expanded`, `LW.Generic.robbins_unbounded`, `LW.Generic.robbins_unbounded_neg_one` |
 | `rem:bounded-tail` | `LW.taper`, `LW.bounded_left`, `LW.tail_counterexample` |
 | `prop:analytic` | `LW.Holo.eventually_constant`, `LW.Holo.eventualDomain_iff` |
 | `cor:analytic` | `LW.Holo.arbitrary_columns`, `LW.Holo.fixedDomain_iff_extended_limsup` |
